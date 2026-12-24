@@ -51,9 +51,9 @@ window.BITTOOLS_CONFIG = {
       badge: "Email & Digital Store",
       title: "Sell digital products, bundles & email lists without extra fees",
       desc: "Build checkout pages, automated follow-ups, and landing pages to turn one-time buyers into repeat customers.",
-      cta: "See All-in-One Option",
-      url: "/toolkit/#recommended", // Replace with your Systeme.io 60% lifetime recurring link
-      isAffiliate: false,
+      cta: "Try Systeme.io Free",
+      url: "https://systeme.io/?sa=sa0289526388b31eb1eea2925a1958a941c965e591",
+      isAffiliate: true,
     },
     seo: {
       name: "SE Ranking",
