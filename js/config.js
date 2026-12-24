@@ -20,9 +20,9 @@ window.BITTOOLS_CONFIG = {
   // Recommended: create a $29 bundle on Gumroad/LemonSqueezy (handles VAT & delivery automatically)
   toolkitProduct: {
     priceLabel: "$29 one-time",
-    checkoutUrl: "/toolkit/", // Replace with https://yourstore.lemonsqueezy.com/buy/...
+    checkoutUrl: "https://lonewolf85.gumroad.com/l/bittools-pro",
     ctaLabel: "Get the $29 Pro Pack →",
-    name: "Seller & Freelancer Profit + Invoice Pack",
+    name: "BitTools Pro Seller & Freelancer Pack (2027)",
   },
 
   // 3. Instant-Approval / High-Commission Partner Links (no traffic minimum needed!)
