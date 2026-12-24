@@ -1,22 +1,24 @@
 # BitTools.cc
 
-> Free, 100% browser-based seller fee calculators, cross-platform profit comparison tools, and a branded PDF invoice generator for Etsy, Shopify, Amazon FBA, eBay, TikTok Shop, Stripe, PayPal, and freelancers. Updated for 2026 fee rates.
+> Free, 100% browser-based seller fee calculators, cross-platform profit comparison tools, and a branded PDF invoice generator for Etsy, Shopify, Amazon FBA, eBay, TikTok Shop, Stripe, PayPal, and freelancers. Updated for announced 2027 regional fee rates (US, UK, EU, CA, AU, IN).
 
 ## Marketplace Fee Calculators
 - [Profit Comparator Home](https://bittools.cc/): Compare net profit per order side-by-side across Shopify, Etsy, TikTok Shop, eBay, and Amazon FBA.
-- [Etsy Fee & Profit Calculator](https://bittools.cc/etsy-fee-calculator/): 2026 listing ($0.20), 6.5% transaction, 3%+$0.25 processing (incl. sales tax), and Offsite Ads (12%/15% capped at $100).
-- [Shopify Fee & Margin Calculator](https://bittools.cc/shopify-fee-calculator/): Basic, Grow, and Advanced plan processing rates, international fees, and break-even vs. Etsy.
-- [Amazon FBA Profit Calculator](https://bittools.cc/amazon-fba-calculator/): Referral fees (8%–17%, $0.30 min), FBA fulfillment cost, ad ACOS %, and ROI %.
-- [eBay Seller Fee Calculator](https://bittools.cc/ebay-fee-calculator/): Final Value Fee (with $7,500 threshold drop to 2.35%), $0.30/$0.40 per-order fee, and promoted ads.
-- [TikTok Shop Fee Calculator](https://bittools.cc/tiktok-shop-fee-calculator/): Standard 6% commission, creator affiliate commission %, and 1,000-unit profit projections.
-- [Etsy vs. Shopify Comparison](https://bittools.cc/compare/etsy-vs-shopify/): Interactive break-even simulator calculating exact annual savings switching platforms.
+- [Etsy Fee & Profit Calculator](https://bittools.cc/etsy-fee-calculator/): 2027 listing, 6.5% transaction, regional Etsy Payments + regulatory fees (UK 0.48%, CA 0.50%), Offsite Ads (12%/15% cap $100), and exact piecewise item break-even solver.
+- [Shopify Fee & Margin Calculator](https://bittools.cc/shopify-fee-calculator/): Basic, Grow, and Advanced plans (annual & monthly billing), international fees, 3rd-party surcharges, 2027 Shopify Tax ($100k lifetime threshold), and break-even vs. Etsy.
+- [Amazon FBA Profit Calculator](https://bittools.cc/amazon-fba-calculator/): Referral fees (8%–20%, $0.30 min), size-tier FBA presets, Jan 15, 2027 +$0.19 avg adjustment, ongoing 3.5% fuel & logistics surcharge, storage buffer, PPC ACOS %, and ROI %.
+- [eBay Seller Fee Calculator](https://bittools.cc/ebay-fee-calculator/): Updated 2027 Final Value Fee (13.6% incl. Electronics/Computers, $7,500 drop to 2.35%), Athletic Shoes ≥$150 order-fee exemption, Store discounts, international fees, and promoted ads.
+- [TikTok Shop Fee Calculator](https://bittools.cc/tiktok-shop-fee-calculator/): 4%–6% commission, creator affiliate cut, refund admin fee (20% cap $5/SKU), Shop Ads/GMV Max %, sample seeding cost, and 1,000-unit projections.
+- [Etsy vs. Shopify Comparison](https://bittools.cc/compare/etsy-vs-shopify/): Interactive break-even simulator with Offsite Ads order-share slider, shipping, billing cycle, and Shopify ad spend (CAC).
 
 ## Payment Processing & Freelance Tools
-- [Stripe Fee & Reverse Calculator](https://bittools.cc/stripe-fee-calculator/): Domestic, international (+1.5%), currency conversion (+1%), ACH, and reverse gross-up math.
-- [PayPal Fee & Reverse Calculator](https://bittools.cc/paypal-fee-calculator/): Checkout/Venmo (3.49%+$0.49), standard card (2.99%+$0.49), cross-border fees, and vs. Stripe comparison.
-- [Free Branded PDF Invoice Generator](https://bittools.cc/invoice-generator/): Client-side invoice maker with logo upload, taxes, discounts, auto-save, and clean PDF printing.
+- [Stripe Fee & Reverse Calculator](https://bittools.cc/stripe-fee-calculator/): Regional US/UK/EU/CA/AU/IN rates, international & FX, Stripe Invoicing (+0.4%), ACH ($5 cap US), and reverse gross-up math.
+- [PayPal Fee & Reverse Calculator](https://bittools.cc/paypal-fee-calculator/): Regional Checkout/Venmo, standard card, QR, cross-border surcharge, hidden 3.5% currency conversion FX spread toggle, and live Stripe comparison.
+- [Free Branded PDF Invoice Generator](https://bittools.cc/invoice-generator/): Client-side invoice maker with logo upload, Tax/VAT/GST labels, % or flat discounts, Tax ID/PO#, saved local history, auto-increment numbering (`INV-2027-001`), and 1-click Stripe/ACH/PayPal fee gross-up.
 - [Freelance Rate & Retainer Calculator](https://bittools.cc/freelance-rate-calculator/): Calculate minimum hourly, day, and monthly retainer rates after taxes, overhead, and payment fees.
 
-## Digital Toolkit & Policies
+## Digital Toolkit, Trust & Policies
 - [Pro Seller & Freelancer Pack](https://bittools.cc/toolkit/): $29 one-time downloadable spreadsheet & template bundle.
+- [2027 Fee Changelog](https://bittools.cc/changelog/): Verified log of all fee schedule updates and announced 2027 changes.
+- [About & Methodology](https://bittools.cc/about/): How BitTools verifies official platform fee docs and stays free.
 - [Privacy & Affiliate Disclosure](https://bittools.cc/privacy/): Client-side privacy policy and FTC disclosure.

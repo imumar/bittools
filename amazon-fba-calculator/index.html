@@ -3,17 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amazon FBA Fee &amp; Profit Margin Calculator (2026) | BitTools.cc</title>
-  <meta name="description" content="Calculate Amazon US referral fees (8%–17%, $0.30 min), FBA fulfillment cost, PPC ACOS ad spend, ROI %, break-even ACOS, and net profit per unit.">
+  <title>Amazon FBA Fee &amp; Profit Margin Calculator (2027 Updated) | BitTools.cc</title>
+  <meta name="description" content="Calculate 2027 Amazon US referral fees (8%–20%), FBA size-tier presets, Jan 15, 2027 +$0.19 avg adjustment, 3.5% fuel surcharge, storage buffer, PPC ACOS, and ROI %.">
   <link rel="canonical" href="https://bittools.cc/amazon-fba-calculator/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="Amazon FBA Profit Calculator (2027 Fee Schedule)">
+  <meta property="og:description" content="Includes size-tier presets, Jan 2027 +$0.19 avg adjustment, 3.5% fuel surcharge, storage reserve, PPC ACOS, and ROI %.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/amazon-fba-calculator/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Amazon FBA Profit Calculator",
+    "url": "https://bittools.cc/amazon-fba-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
   <header id="bt-header"></header>
   <main class="container">
     <div class="breadcrumb"><a href="/">BitTools</a> / Amazon FBA Calculator</div>
-    <div class="page-head"><div><h1>Amazon FBA Fee &amp; Profit Calculator</h1><p>Check unit margin, ROI on landed cost, and break-even PPC ACOS before ordering inventory.</p></div></div>
+    <div class="page-head">
+      <div>
+        <h1>Amazon FBA Fee &amp; Profit Calculator (2027)</h1>
+        <p>Check unit margin, ROI on landed cost, and break-even PPC ACOS — including size-tier presets, the <strong>Jan 15, 2027 FBA adjustment (+$0.19 avg)</strong>, and the ongoing <strong>3.5% fuel surcharge</strong>.</p>
+      </div>
+      <div class="btn-group" id="amz-share"></div>
+    </div>
 
     <div class="calc-layout">
       <section class="card">
@@ -23,14 +46,28 @@
             <label for="a-cat">Category Referral Fee</label>
             <select id="a-cat">
               <option value="15" selected>Standard (15% — Home, Kitchen, Toys)</option>
-              <option value="8">Consumer Electronics (8%)</option>
+              <option value="8">Consumer Electronics / Grocery ≤$15 (8%)</option>
               <option value="12">Industrial / Tools (12%)</option>
               <option value="17">Clothing &amp; Apparel (17%)</option>
+              <option value="20">Jewelry ≤$250 (20%)</option>
             </select>
           </div>
-          <div class="field"><label for="a-fba">FBA Fulfillment Fee</label><input type="number" id="a-fba" value="4.75" step="0.25"></div>
+          <div class="field">
+            <label for="a-tier">Quick Size-Tier Estimate</label>
+            <select id="a-tier">
+              <option value="3.22">Small Standard (≤4 oz ≈ $3.22)</option>
+              <option value="3.68">Small Standard (8–12 oz ≈ $3.68)</option>
+              <option value="4.75" selected>Large Standard (~1 lb ≈ $4.75)</option>
+              <option value="5.77">Large Standard (~2 lb ≈ $5.77)</option>
+              <option value="7.25">Large Standard (~3 lb ≈ $7.25)</option>
+              <option value="9.61">Large Bulky (~5 lb ≈ $9.61)</option>
+              <option value="custom">Custom FBA Fee</option>
+            </select>
+          </div>
+          <div class="field"><label for="a-fba">FBA Base Fee ($)</label><input type="number" id="a-fba" value="4.75" step="0.25"></div>
           <div class="field"><label for="a-cogs">Product COGS</label><input type="number" id="a-cogs" value="8.5" step="0.25"></div>
           <div class="field"><label for="a-inbound">Inbound Freight / Unit</label><input type="number" id="a-inbound" value="1.25" step="0.25"></div>
+          <div class="field"><label for="a-storage">Storage / Returns Reserve</label><input type="number" id="a-storage" value="0.25" step="0.05"></div>
           <div class="field"><label for="a-acos">Ad Spend / ACOS (%)</label><input type="number" id="a-acos" value="12" step="1"></div>
         </div>
         <div class="field">
@@ -40,6 +77,8 @@
             <option value="indiv">Individual (+$0.99 per unit sold)</option>
           </select>
         </div>
+        <label class="check-row"><input type="checkbox" id="a-adj2027" checked> Include Jan 15, 2027 avg FBA fee adjustment (+$0.19/unit)</label>
+        <label class="check-row"><input type="checkbox" id="a-fuel" checked> Include 3.5% Fuel &amp; Logistics Surcharge (remains active in 2027)</label>
       </section>
       <section class="card">
         <div id="amz-hero" class="result-hero"></div>
@@ -51,8 +90,13 @@
     <div id="bt-partner" data-partner="accounting"></div>
     <section class="seo-grid">
       <article class="seo-article">
-        <h2>Rule of Thumb for Healthy FBA Unit Economics</h2>
-        <p>Aim for <strong>at least 30% net margin before PPC</strong> and <strong>100%+ ROI on landed cost</strong>. If your break-even ACOS is below 20%, launching on Amazon ads will likely erode margin unless you raise price or differentiate the bundle.</p>
+        <h2>Key 2027 Amazon FBA Fee Changes</h2>
+        <ul>
+          <li><strong>January 15, 2027 Fulfillment Adjustment:</strong> Average FBA fulfillment fee rises by <strong>+$0.19/unit</strong> (~0.8% of avg selling price). Multi-unit orders discounted 5%+ qualify for an average <strong>$0.61/unit FBA fee cut</strong>.</li>
+          <li><strong>Fuel &amp; Logistics Surcharge:</strong> The <strong>3.5% surcharge</strong> introduced in April 2026 remains unchanged on top of FBA fulfillment fees in 2027.</li>
+          <li><strong>February 1, 2027 Storage Overhaul:</strong> Storage utilization surcharge is eliminated, aged inventory surcharges merge into one age-based monthly storage rate, and the low-inventory fee applies below 28 days of supply.</li>
+          <li><strong>Healthy unit economics:</strong> Target at least <strong>30% net margin before PPC</strong> and <strong>100%+ ROI on landed cost</strong>. If your break-even ACOS drops below 20%, launching with Sponsored Products ads usually erodes margin.</li>
+        </ul>
       </article>
       <aside id="bt-related"></aside>
     </section>

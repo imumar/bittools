@@ -3,17 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Etsy vs. Shopify Fees (2026): Interactive Break-Even Calculator | BitTools.cc</title>
-  <meta name="description" content="Find out the exact monthly order volume where switching from Etsy to Shopify saves you money in 2026 — factoring in listing, transaction, payment, and Offsite Ads fees.">
+  <title>Etsy vs. Shopify Fees (2027): Honest Break-Even Calculator | BitTools.cc</title>
+  <meta name="description" content="Find the exact monthly order volume where switching from Etsy to Shopify saves money in 2027 — with Offsite Ads order-share slider, shipping, billing cycle, and Shopify ad spend (CAC).">
   <link rel="canonical" href="https://bittools.cc/compare/etsy-vs-shopify/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="Etsy vs. Shopify Fee Comparison (2027 Break-Even Simulator)">
+  <meta property="og:description" content="Transparent comparison factoring in Etsy Offsite Ads share, annual vs. monthly Shopify billing, and your own marketing/CAC budget.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/compare/etsy-vs-shopify/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Etsy vs. Shopify Break-Even Calculator",
+    "url": "https://bittools.cc/compare/etsy-vs-shopify/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "When is Shopify cheaper than Etsy?", "acceptedAnswer": { "@type": "Answer", "text": "With an average order of $45–$60, Shopify Basic ($29/mo billed yearly) usually beats Etsy in total fees once you pass roughly 7–12 orders per month, even before factoring in Etsy Offsite Ads." } },
+      { "@type": "Question", "name": "When is Shopify cheaper than Etsy?", "acceptedAnswer": { "@type": "Answer", "text": "Purely on platform fees with a $48–$60 average order, Shopify Basic ($29/mo annual or $39/mo monthly) usually beats Etsy around 7–12 orders per month. However, remember Shopify does not include built-in buyer traffic, so factor in your own monthly marketing/ad spend (CAC) above." } },
       { "@type": "Question", "name": "Does Shopify charge listing fees?", "acceptedAnswer": { "@type": "Answer", "text": "No. Unlike Etsy's $0.20 per-listing/renewal fee and 6.5% transaction fee, Shopify charges a flat monthly plan plus standard 2.9% + $0.30 payment processing on Basic." } }
     ]
   }
@@ -25,36 +42,51 @@
     <div class="breadcrumb"><a href="/">BitTools</a> / Compare / Etsy vs. Shopify</div>
     <div class="page-head">
       <div>
-        <h1>Etsy vs. Shopify Fee Comparison (2026)</h1>
-        <p>Drag your monthly order volume and average order value to see the exact break-even point where owning your store pays for itself.</p>
+        <h1>Etsy vs. Shopify Fee Comparison (2027)</h1>
+        <p>The honest break-even simulator — explicitly adjusts the share of Etsy orders hit by Offsite Ads, billing cycle, shipping, and your own Shopify traffic/ad spend.</p>
       </div>
+      <div class="btn-group" id="evs-share"></div>
     </div>
 
     <div class="calc-layout">
       <section class="card">
-        <div class="field">
-          <label for="evs-orders">Monthly Orders <span class="hint">10 – 1,000</span></label>
-          <input type="number" id="evs-orders" value="120" min="1">
+        <div class="field-grid">
+          <div class="field"><label for="evs-orders">Monthly Orders</label><input type="number" id="evs-orders" value="120" min="1"></div>
+          <div class="field"><label for="evs-aov">Average Item Price (AOV)</label><input type="number" id="evs-aov" value="48" min="1" step="1"></div>
+          <div class="field"><label for="evs-ship">Avg Shipping Charged</label><input type="number" id="evs-ship" value="6" min="0" step="0.5"></div>
+          <div class="field">
+            <label for="evs-offsite">Etsy Offsite Ads Tier</label>
+            <select id="evs-offsite">
+              <option value="0">0% (Opted out / &lt;$10k/yr)</option>
+              <option value="12">12% (Mandatory ≥$10k/yr)</option>
+              <option value="15" selected>15% (&lt;$10k/yr optional)</option>
+            </select>
+          </div>
         </div>
         <div class="field">
-          <label for="evs-aov">Average Order Value (AOV)</label>
-          <input type="number" id="evs-aov" value="48" min="1" step="1">
+          <label for="evs-ad-share">% of Etsy Orders Triggering Offsite Ads <span class="hint" id="evs-ad-share-val">20%</span></label>
+          <input type="range" id="evs-ad-share" min="0" max="100" step="5" value="20">
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="evs-plan">Shopify Plan</label>
+            <select id="evs-plan">
+              <option value="basic" selected>Basic (2.9% + $0.30)</option>
+              <option value="grow">Grow (2.7% + $0.30)</option>
+              <option value="adv">Advanced (2.5% + $0.30)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="evs-billing">Billing Cycle</label>
+            <select id="evs-billing">
+              <option value="annual" selected>Annual ($29 / $79 / $299)</option>
+              <option value="monthly">Monthly ($39 / $105 / $399)</option>
+            </select>
+          </div>
         </div>
         <div class="field">
-          <label for="evs-offsite">Etsy Offsite Ads Rate (%)</label>
-          <select id="evs-offsite">
-            <option value="0">0% (Opted out / &lt;$10k/yr)</option>
-            <option value="12">12% (Mandatory ≥$10k/yr)</option>
-            <option value="15" selected>15% (&lt;$10k/yr optional)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="evs-plan">Shopify Plan (Annual Billing)</label>
-          <select id="evs-plan">
-            <option value="29" selected>Basic ($29/mo · 2.9% + $0.30)</option>
-            <option value="79">Grow ($79/mo · 2.7% + $0.30)</option>
-            <option value="299">Advanced ($299/mo · 2.5% + $0.30)</option>
-          </select>
+          <label for="evs-cac">Your Monthly Shopify Ad / Marketing Spend <span class="hint">Be honest — Etsy brings traffic</span></label>
+          <input type="number" id="evs-cac" value="0" min="0" step="25">
         </div>
       </section>
 
@@ -69,13 +101,13 @@
     <section class="seo-grid">
       <article class="seo-article">
         <h2>The Real Trade-Off: Built-In Traffic vs. Profit Margin</h2>
-        <p><strong>Etsy</strong> acts like a mall: you pay <strong>$0.20 listing + 6.5% transaction + 3% + $0.25 processing</strong> (plus 12%–15% Offsite Ads when triggered) in exchange for marketplace buyers already searching Etsy.</p>
-        <p><strong>Shopify</strong> lets you keep ~6.5%–18% more of every repeat order and own your customer email list — which is why many top sellers launch on Etsy to validate a product, then send every repeat customer (via package inserts) to their own Shopify store.</p>
+        <p><strong>Etsy</strong> acts like a mall: you pay <strong>$0.20 listing + 6.5% transaction + regional processing</strong> (plus 12%–15% Offsite Ads when triggered) in exchange for marketplace buyers already searching Etsy.</p>
+        <p><strong>Shopify</strong> lets you keep ~6.5%–18% more of every repeat order and own your customer email list — which is why many top sellers launch on Etsy to acquire first-time buyers, then drive repeat customers (via email/package inserts) to their own Shopify store where traffic costs near zero.</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>Fee Type</th><th>Etsy (US)</th><th>Shopify Basic (US)</th></tr></thead>
             <tbody>
-              <tr><td>Monthly Fee</td><td class="num">$0</td><td class="num">$29/mo (yearly)</td></tr>
+              <tr><td>Monthly Fee</td><td class="num">$0</td><td class="num">$29 annual / $39 mo</td></tr>
               <tr><td>Listing Fee</td><td class="num">$0.20 / 4 mo</td><td class="num">$0</td></tr>
               <tr><td>Transaction Fee</td><td class="num">6.5%</td><td class="num">0% (w/ Shopify Pay)</td></tr>
               <tr><td>Card Processing</td><td class="num">3.0% + $0.25</td><td class="num">2.9% + $0.30</td></tr>

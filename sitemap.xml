@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bittools.cc/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bittools.cc/etsy-fee-calculator/</loc><changefreq>monthly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://bittools.cc/shopify-fee-calculator/</loc><changefreq>monthly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://bittools.cc/amazon-fba-calculator/</loc><changefreq>monthly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://bittools.cc/ebay-fee-calculator/</loc><changefreq>monthly</changefreq><priority>0.90</priority></url>
-  <url><loc>https://bittools.cc/tiktok-shop-fee-calculator/</loc><changefreq>monthly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://bittools.cc/stripe-fee-calculator/</loc><changefreq>monthly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://bittools.cc/paypal-fee-calculator/</loc><changefreq>monthly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://bittools.cc/invoice-generator/</loc><changefreq>monthly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://bittools.cc/freelance-rate-calculator/</loc><changefreq>monthly</changefreq><priority>0.90</priority></url>
-  <url><loc>https://bittools.cc/compare/etsy-vs-shopify/</loc><changefreq>monthly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://bittools.cc/toolkit/</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://bittools.cc/privacy/</loc><changefreq>yearly</changefreq><priority>0.40</priority></url>
+  <url><loc>https://bittools.cc/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://bittools.cc/etsy-fee-calculator/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://bittools.cc/shopify-fee-calculator/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://bittools.cc/amazon-fba-calculator/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://bittools.cc/ebay-fee-calculator/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://bittools.cc/tiktok-shop-fee-calculator/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://bittools.cc/stripe-fee-calculator/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://bittools.cc/paypal-fee-calculator/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://bittools.cc/invoice-generator/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://bittools.cc/freelance-rate-calculator/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://bittools.cc/compare/etsy-vs-shopify/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://bittools.cc/toolkit/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://bittools.cc/changelog/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://bittools.cc/about/</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://bittools.cc/privacy/</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.40</priority></url>
 </urlset>

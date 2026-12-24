@@ -3,11 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shopify Fee &amp; Profit Margin Calculator (2026 Plans) | BitTools.cc</title>
-  <meta name="description" content="Calculate Shopify Basic, Grow, and Advanced processing fees, international surcharges, 3rd-party gateway fees, and exact break-even order volume vs. Etsy.">
+  <title>Shopify Fee &amp; Profit Margin Calculator (2027 Plans + Tax) | BitTools.cc</title>
+  <meta name="description" content="Calculate 2027 Shopify Basic, Grow, and Advanced fees (annual &amp; monthly billing), international surcharges, 2027 Shopify Tax ($100k lifetime threshold), and break-even volume vs. Etsy.">
   <link rel="canonical" href="https://bittools.cc/shopify-fee-calculator/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="Shopify Fee &amp; Profit Margin Calculator (2027)">
+  <meta property="og:description" content="Compare Basic, Grow, and Advanced plans on annual vs. monthly billing, international fees, and break-even order count vs. Etsy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/shopify-fee-calculator/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Shopify Fee & Profit Margin Calculator",
+    "url": "https://bittools.cc/shopify-fee-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
   <header id="bt-header"></header>
@@ -15,20 +32,30 @@
     <div class="breadcrumb"><a href="/">BitTools</a> / Shopify Fee Calculator</div>
     <div class="page-head">
       <div>
-        <h1>Shopify Fee &amp; Profit Margin Calculator</h1>
-        <p>Compare Basic, Grow, and Advanced plan rates and see the exact number of orders where Shopify beats Etsy.</p>
+        <h1>Shopify Fee &amp; Profit Margin Calculator (2027)</h1>
+        <p>Compare Basic, Grow, and Advanced plan rates across annual and monthly billing — plus international and 3rd-party gateway surcharges.</p>
       </div>
+      <div class="btn-group" id="shop-share"></div>
     </div>
 
     <div class="calc-layout">
       <section class="card">
-        <div class="field">
-          <label for="s-plan">Shopify Plan (Annual Billing Rates)</label>
-          <select id="s-plan">
-            <option value="basic" selected>Basic — $29/mo (2.9% + $0.30)</option>
-            <option value="grow">Grow — $79/mo (2.7% + $0.30)</option>
-            <option value="adv">Advanced — $299/mo (2.5% + $0.30)</option>
-          </select>
+        <div class="field-grid">
+          <div class="field">
+            <label for="s-plan">Shopify Plan</label>
+            <select id="s-plan">
+              <option value="basic" selected>Basic (2.9% + $0.30)</option>
+              <option value="grow">Grow (2.7% + $0.30)</option>
+              <option value="adv">Advanced (2.5% + $0.30)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="s-billing">Billing Cycle</label>
+            <select id="s-billing">
+              <option value="annual" selected>Annual ($29 / $79 / $299)</option>
+              <option value="monthly">Monthly ($39 / $105 / $399)</option>
+            </select>
+          </div>
         </div>
         <div class="field-grid">
           <div class="field"><label for="s-price">Item Sale Price</label><input type="number" id="s-price" value="55" step="0.5"></div>
@@ -39,6 +66,7 @@
         </div>
         <label class="check-row"><input type="checkbox" id="s-intl"> International card (+1.0%)</label>
         <label class="check-row"><input type="checkbox" id="s-tp"> Using 3rd-party gateway (not Shopify Payments: +2% / +1% / +0.6%)</label>
+        <label class="check-row"><input type="checkbox" id="s-tax2027"> Include 2027 Shopify Tax fee (+0.35% past $100k lifetime sales)</label>
       </section>
 
       <section class="card">
@@ -52,8 +80,21 @@
 
     <section class="seo-grid">
       <article class="seo-article">
+        <h2>2027 Shopify Plan Break-Even Math</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Plan</th><th>Annual / Mo</th><th>Monthly</th><th>Shopify Payments</th><th>3rd-Party Fee</th></tr></thead>
+            <tbody>
+              <tr><td>Basic</td><td class="num">$29/mo</td><td class="num">$39/mo</td><td class="num">2.9% + $0.30</td><td class="num">2.0%</td></tr>
+              <tr><td>Grow</td><td class="num">$79/mo</td><td class="num">$105/mo</td><td class="num">2.7% + $0.30</td><td class="num">1.0%</td></tr>
+              <tr><td>Advanced</td><td class="num">$299/mo</td><td class="num">$399/mo</td><td class="num">2.5% + $0.30</td><td class="num">0.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
         <h2>When Should You Upgrade from Basic to Grow?</h2>
-        <p>The Grow plan saves <strong>0.2% per transaction</strong> vs Basic while costing <strong>$50/mo more</strong> (annual billing). You break even on the upgrade around <strong>$25,000/month in card volume</strong>.</p>
+        <p>Grow saves <strong>0.2% per transaction</strong> vs Basic while costing <strong>$50/mo more</strong> on annual billing ($66/mo more monthly). That upgrade breaks even around <strong>$25,000/month in card volume</strong> (annual) or $33,000/month (monthly). If you must use a 3rd-party gateway, the 1.0% surcharge reduction breaks even at just <strong>$5,000/month</strong>!</p>
+        <h2>New for January 1, 2027: Shopify Tax Lifetime Threshold</h2>
+        <p>Previously, Shopify Tax's $100,000 free automated calculation allowance reset every January 1. Starting <strong>January 1, 2027</strong>, it converts to a <strong>lifetime global threshold</strong> — once surpassed, eligible orders incur <strong>0.35%</strong> (0.25% on Plus). Toggle the checkbox above to model it.</p>
       </article>
       <aside id="bt-related"></aside>
     </section>

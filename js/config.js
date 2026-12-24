@@ -1,14 +1,16 @@
 /**
  * BitTools.cc — Single-File Revenue, Affiliate & Analytics Config
  * ---------------------------------------------------------------------------
- * Update ONLY this file to plug in your Gumroad/LemonSqueezy checkout link
- * and instant-approval recurring affiliate URLs. Zero approvals required.
- * Everything safely routes to internal /toolkit/ until you add your own links.
+ * Update ONLY this file to plug in your Gumroad/LemonSqueezy checkout link,
+ * analytics token, and affiliate URLs. Outbound clicks emit analytics events
+ * automatically when Plausible is configured.
  */
 window.BITTOOLS_CONFIG = {
   siteUrl: "https://bittools.cc",
   siteName: "BitTools.cc",
   contactEmail: "contact@bittools.cc",
+  feeScheduleYear: "2027",
+  lastVerified: "December 2026",
 
   // 1. Optional cookieless analytics (Cloudflare Web Analytics or Plausible)
   analytics: {
@@ -17,7 +19,6 @@ window.BITTOOLS_CONFIG = {
   },
 
   // 2. Self-Serve Digital Product Checkout (Gumroad, LemonSqueezy, or Stripe Payment Link)
-  // Recommended: create a $29 bundle on Gumroad/LemonSqueezy (handles VAT & delivery automatically)
   toolkitProduct: {
     priceLabel: "$29 one-time",
     checkoutUrl: "https://lonewolf85.gumroad.com/l/bittools-pro",
@@ -25,16 +26,16 @@ window.BITTOOLS_CONFIG = {
     name: "BitTools Pro Seller & Freelancer Pack (2027)",
   },
 
-  // 3. Instant-Approval / High-Commission Partner Links (no traffic minimum needed!)
-  // Replace `url` with your real tracking link and set `isAffiliate: true` to mark rel="sponsored".
+  // 3. Contextual Partner Links
+  // Replace placeholder internal URLs with live affiliate links & set isAffiliate: true.
   partners: {
     shopify: {
       name: "Shopify",
       badge: "Lower Platform Fees",
       title: "Keep more profit per order with your own storefront",
-      desc: "Compare paying 11–15% marketplace fees on Etsy/eBay vs. flat 2.9% + $0.30 card rates on your own brand store.",
+      desc: "Compare paying 10–25% marketplace fees on Etsy/eBay vs. flat 2.9% + $0.30 card rates on your own brand store (plus factor in your own traffic cost).",
       cta: "Compare Shopify Plans",
-      url: "/compare/etsy-vs-shopify/", // Replace with your Shopify Partner affiliate link
+      url: "/compare/etsy-vs-shopify/", // Replace with Shopify Affiliate link (Impact) once approved
       isAffiliate: false,
     },
     accounting: {
@@ -49,8 +50,8 @@ window.BITTOOLS_CONFIG = {
     funnels: {
       name: "Systeme.io",
       badge: "Email & Digital Store",
-      title: "Sell digital products, bundles & email lists without extra fees",
-      desc: "Build checkout pages, automated follow-ups, and landing pages to turn one-time buyers into repeat customers.",
+      title: "Turn one-time buyers into repeat customers you own",
+      desc: "Build checkout pages, automated email follow-ups, and digital bundles without extra marketplace transaction fees.",
       cta: "Try Systeme.io Free",
       url: "https://systeme.io/?sa=sa0289526388b31eb1eea2925a1958a941c965e591",
       isAffiliate: true,
@@ -61,15 +62,15 @@ window.BITTOOLS_CONFIG = {
       title: "Rank your product pages without paying marketplace ad fees",
       desc: "Research buyer keywords, audit store pages, and reduce dependence on paid ads and Etsy Offsite Ads.",
       cta: "Explore SEO Stack",
-      url: "/toolkit/#recommended", // Replace with your SE Ranking 30% lifetime recurring link
+      url: "/toolkit/#recommended", // Replace with SE Ranking 30% lifetime recurring link
       isAffiliate: false,
     },
     payments: {
       name: "Pro Billing Pack",
       badge: "Get Paid Faster",
       title: "Upgrade your PDF invoices with automated client contracts",
-      desc: "Grab 12 editable invoice, proposal, late-fee reminder, and scope-of-work templates + profit tracker sheet.",
-      cta: "View $29 Bundle",
+      desc: "Grab 12 editable invoice, proposal, late-fee reminder, and scope-of-work templates + 50-SKU multi-platform profit tracker.",
+      cta: "See What's Inside ($29)",
       url: "/toolkit/",
       isAffiliate: false,
     },

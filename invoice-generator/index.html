@@ -3,16 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free Branded PDF Invoice Generator (No Signup, Instant Print) | BitTools.cc</title>
-  <meta name="description" content="Create clean, branded PDF invoices with your logo, tax, discount, and line items. Auto-saves in your browser — no account, no watermark, free forever.">
+  <title>Free Branded PDF Invoice Generator (No Signup, Fee Gross-Up) | BitTools.cc</title>
+  <meta name="description" content="Create clean, watermark-free PDF invoices with logo, Tax/VAT/GST, % or flat discount, Tax ID, saved local history, and 1-click Stripe/PayPal/ACH fee gross-up.">
   <link rel="canonical" href="https://bittools.cc/invoice-generator/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="Free Branded PDF Invoice Generator — BitTools.cc">
+  <meta property="og:description" content="Logo upload, Tax/VAT/GST, % discounts, local invoice history, and 1-click Stripe/ACH/PayPal processing fee pass-through. No signup, no watermark.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/invoice-generator/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/css/styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Free PDF Invoice Generator",
+    "name": "Free Branded PDF Invoice Generator",
     "url": "https://bittools.cc/invoice-generator/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
@@ -27,18 +33,23 @@
     <div class="page-head">
       <div>
         <h1>Free Branded PDF Invoice Generator</h1>
-        <p>No account, no watermark. Upload your logo, edit line items, and click <strong>Download / Print PDF</strong>. Drafts auto-save privately in your browser.</p>
+        <p>No account, no watermark. Includes Tax/VAT/GST labels, % discounts, saved local invoice history, and <strong>1-click Stripe / ACH / PayPal fee gross-up</strong>.</p>
       </div>
-      <div class="btn-group">
+      <div class="btn-group no-print">
+        <button type="button" class="btn" id="inv-new">+ New #</button>
+        <button type="button" class="btn" id="inv-save-hist">Save to History</button>
         <button type="button" class="btn" id="inv-reset">Reset</button>
         <button type="button" class="btn btn-primary" id="inv-print">Download / Print PDF</button>
       </div>
     </div>
 
+    <div class="region-pill no-print" id="inv-cur-pill">Currency: USD (change in top bar)</div>
+
     <div class="calc-layout">
       <section class="card no-print">
         <div class="field-grid">
           <div class="field"><label for="inv-num">Invoice #</label><input type="text" id="inv-num"></div>
+          <div class="field"><label for="inv-po">PO / Ref # (optional)</label><input type="text" id="inv-po" placeholder="PO-4821"></div>
           <div class="field"><label for="inv-date">Issue Date</label><input type="date" id="inv-date"></div>
           <div class="field"><label for="inv-due">Due Date</label><input type="date" id="inv-due"></div>
         </div>
@@ -46,11 +57,15 @@
           <div class="field"><label for="inv-from">From (Your Business)</label><textarea id="inv-from" rows="3"></textarea></div>
           <div class="field"><label for="inv-to">Bill To (Client)</label><textarea id="inv-to" rows="3"></textarea></div>
         </div>
+        <div class="field">
+          <label for="inv-taxid">Business Tax ID / EIN / VAT / GSTIN (optional)</label>
+          <input type="text" id="inv-taxid" placeholder="e.g. EIN 12-3456789 or GB123456789">
+        </div>
 
         <div class="field">
-          <label for="inv-logo">Business Logo (optional, stored locally)</label>
+          <label for="inv-logo">Business Logo (PNG/JPG/WebP, max 400 KB, stored locally)</label>
           <div style="display:flex;gap:8px;align-items:center;">
-            <input type="file" id="inv-logo" accept="image/*" style="padding:6px;">
+            <input type="file" id="inv-logo" accept="image/png,image/jpeg,image/webp,image/gif" style="padding:6px;">
             <button type="button" class="btn btn-sm" id="inv-clear-logo">Clear</button>
           </div>
         </div>
@@ -62,22 +77,58 @@
         <div id="inv-items-editor"></div>
 
         <div class="field-grid" style="margin-top:12px;">
-          <div class="field"><label for="inv-tax">Tax (%)</label><input type="number" id="inv-tax" step="0.5" min="0"></div>
-          <div class="field"><label for="inv-disc">Discount (Flat Amount)</label><input type="number" id="inv-disc" step="1" min="0"></div>
+          <div class="field">
+            <label for="inv-tax-label">Tax Label</label>
+            <select id="inv-tax-label">
+              <option value="Tax">Tax</option>
+              <option value="Sales Tax">Sales Tax</option>
+              <option value="VAT">VAT</option>
+              <option value="GST">GST</option>
+              <option value="HST">HST</option>
+            </select>
+          </div>
+          <div class="field"><label for="inv-tax">Tax Rate (%)</label><input type="number" id="inv-tax" step="0.5" min="0"></div>
+          <div class="field">
+            <label for="inv-disc-type">Discount Type</label>
+            <select id="inv-disc-type">
+              <option value="flat">Flat Amount</option>
+              <option value="pct">Percentage (%)</option>
+            </select>
+          </div>
+          <div class="field"><label for="inv-disc">Discount Value</label><input type="number" id="inv-disc" step="1" min="0"></div>
+        </div>
+
+        <div class="field">
+          <label for="inv-fee-mode">Pass Payment Fee to Client (Exact Gross-Up)</label>
+          <select id="inv-fee-mode">
+            <option value="none">None — I absorb payment fees</option>
+            <option value="stripe_card">Add Stripe Online Card fee (regional)</option>
+            <option value="stripe_ach">Add Stripe ACH fee (0.8%, capped)</option>
+            <option value="paypal">Add PayPal Checkout fee (regional)</option>
+          </select>
         </div>
 
         <div class="field"><label for="inv-notes">Notes &amp; Payment Terms</label><textarea id="inv-notes" rows="3"></textarea></div>
       </section>
 
-      <section class="invoice-sheet" id="inv-preview" aria-label="Live invoice PDF preview"></section>
+      <div>
+        <section class="invoice-sheet" id="inv-preview" aria-label="Live invoice PDF preview"></section>
+        <section class="card no-print" style="margin-top:18px;">
+          <h3 style="margin:0 0 4px;font-size:0.95rem;">Saved Local Invoice History</h3>
+          <p style="margin:0;font-size:0.82rem;color:var(--text-subtle);">Stored strictly in your browser (up to 30 invoices). Nothing is uploaded.</p>
+          <div id="inv-history" class="inv-history-list"></div>
+        </section>
+      </div>
     </div>
 
     <div id="bt-partner" data-partner="payments"></div>
 
     <section class="seo-grid">
       <article class="seo-article">
-        <h2>How to Save as a Clean PDF</h2>
-        <p>Click <strong>Download / Print PDF</strong> above, choose <strong>"Save as PDF"</strong> as your printer destination, and disable "Headers and footers" in the browser print dialog for a crisp, watermark-free client invoice.</p>
+        <h2>How to Save a Crisp, Watermark-Free PDF</h2>
+        <p>Click <strong>Download / Print PDF</strong> above (we automatically name the file <code>Invoice-#</code>), select <strong>"Save as PDF"</strong> as your destination, and uncheck <em>Headers and footers</em> in the print dialog so no browser URL appears on your client invoice.</p>
+        <h2>Why Use the Payment Fee Gross-Up Option?</h2>
+        <p>If a client pays a $3,000 invoice by credit card, simply adding 2.9% leaves you short because the processor also takes 2.9% on the added fee. Our toggle uses the exact reverse gross-up formula so you net 100% of your quote — or switch to <strong>ACH</strong> to cap US Stripe fees at just $5.00.</p>
       </article>
       <aside id="bt-related"></aside>
     </section>

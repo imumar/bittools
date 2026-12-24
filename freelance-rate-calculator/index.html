@@ -7,13 +7,38 @@
   <meta name="description" content="Calculate your minimum sustainable freelance hourly rate, day rate, and monthly retainer after self-employment taxes, overhead, vacation, and payment fees.">
   <link rel="canonical" href="https://bittools.cc/freelance-rate-calculator/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="Freelance Hourly Rate &amp; Retainer Calculator — BitTools.cc">
+  <meta property="og:description" content="Work backward from desired take-home pay accounting for taxes, overhead, unpaid weeks, and Stripe/PayPal fees.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/freelance-rate-calculator/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Freelance Rate & Retainer Calculator",
+    "url": "https://bittools.cc/freelance-rate-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
   <header id="bt-header"></header>
   <main class="container">
     <div class="breadcrumb"><a href="/">BitTools</a> / Freelance Rate Calculator</div>
-    <div class="page-head"><div><h1>Freelance Rate &amp; Retainer Calculator</h1><p>Work backward from the take-home income you actually want — accounting for taxes, overhead, unpaid weeks, and Stripe/PayPal fees.</p></div><a href="/invoice-generator/" class="btn btn-primary">Send Invoice →</a></div>
+    <div class="page-head">
+      <div>
+        <h1>Freelance Rate &amp; Retainer Calculator</h1>
+        <p>Work backward from the take-home income you actually want — accounting for taxes, overhead, unpaid weeks, and Stripe/PayPal fees.</p>
+      </div>
+      <div class="btn-group" id="fr-share">
+        <a href="/invoice-generator/" class="btn btn-primary">Send Invoice →</a>
+      </div>
+    </div>
 
     <div class="calc-layout">
       <section class="card">
@@ -37,6 +62,7 @@
       <article class="seo-article">
         <h2>Why Freelancers Underprice by 40%</h2>
         <p>Comparing a salaried job to freelancing by dividing salary by 2,080 hours misses self-employment tax, software subscriptions, sales/admin hours (typically 30–40% of your week is unbillable), and payment fees. Charging based on <strong>25 billable hours/week</strong> gives you an honest survival baseline.</p>
+        <p>Once you calculate your hourly floor, double-check your payment fee drag on <a href="/stripe-fee-calculator/">Stripe</a> or <a href="/paypal-fee-calculator/">PayPal</a> and build a clean invoice with our <a href="/invoice-generator/">free PDF invoice generator</a>.</p>
       </article>
       <aside id="bt-related"></aside>
     </section>

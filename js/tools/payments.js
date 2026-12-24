@@ -1,4 +1,4 @@
-/* BitTools.cc — Stripe, PayPal & Freelance Rate Calculators */
+/* BitTools.cc — Regional Stripe, PayPal & Freelance Rate Calculators */
 (function () {
   "use strict";
   const BT = window.BT;
@@ -10,61 +10,62 @@
   const row = (l, v, c = "", t = false) =>
     `<div class="bd-row ${t ? "total" : ""}"><span>${BT.esc(l)}</span><span class="val ${c}">${v}</span></div>`;
 
-  // Stripe Forward & Reverse Gross-Up
+  // Stripe Forward & Reverse Gross-Up (Regional Rates + Invoicing + ACH Cap)
   function initStripe() {
     if (!$("st-bd")) return;
     let mode = "forward";
+    const ids = ["st-amt", "st-method", "st-intl", "st-fx", "st-inv"];
+    BT.restoreParams(ids);
+    BT.mountShareButton("st-share", ids);
+
     function calc() {
       const amount = num("st-amt", 250);
       const method = $("st-method").value;
       const intl = $("st-intl").checked;
       const fx = $("st-fx").checked;
+      const inv = $("st-inv")?.checked || false;
+      const reg = BT.getRegion();
 
-      let pct = 2.9, fixed = 0.3, cap = Infinity;
-      if (method === "terminal") { pct = 2.7; fixed = 0.05; }
-      else if (method === "ach") { pct = 0.8; fixed = 0; cap = 5; }
-      else {
-        if (intl) pct += 1.5;
-        if (fx) pct += 1.0;
-      }
+      const s = BT.FEES.stripe(amount, mode, method, intl, fx, inv, reg.code);
+      const pp = BT.FEES.paypal(s.charge, "forward", "checkout", intl, fx, reg.code);
 
-      let charge, fee, net;
-      if (mode === "forward") {
-        charge = amount;
-        fee = Math.min(cap, charge * (pct / 100) + fixed);
-        net = charge - fee;
-      } else {
-        net = amount;
-        if (method === "ach") {
-          const rawCharge = net / (1 - pct / 100);
-          charge = rawCharge * (pct / 100) > cap ? net + cap : rawCharge;
-          fee = charge - net;
-        } else {
-          charge = (net + fixed) / (1 - pct / 100);
-          fee = charge - net;
-        }
-      }
+      const badge = $("st-region-badge");
+      if (badge) badge.textContent = `${reg.region} Stripe standard: ${s.cfg.domPct}%${s.cfg.fixed ? ` + ${BT.moneySimple(s.cfg.fixed)}` : ""} · intl +${s.cfg.intlAddPct}% · FX +${s.cfg.fxAddPct}%`;
 
-      const ppFee = charge * 0.0349 + 0.49;
       $("st-hero").innerHTML = `
         <div>
           <div class="lbl">${mode === "forward" ? "You Receive (Net)" : "Charge Client This Amount"}</div>
-          <div class="big">${BT.money(mode === "forward" ? net : charge)}</div>
+          <div class="big">${BT.money(mode === "forward" ? s.net : s.charge)}</div>
         </div>
         <div class="meta">
-          <div>Stripe fee: <strong>${BT.money(fee)}</strong></div>
-          <div>Rate: ${pct.toFixed(2)}%${fixed ? ` + $${fixed.toFixed(2)}` : ""}${cap < Infinity ? " (cap $5)" : ""}</div>
+          <div>Stripe fee: <strong>${BT.money(s.fee)}</strong></div>
+          <div>Rate: ${s.pct.toFixed(2)}%${s.fixed ? ` + ${BT.moneySimple(s.fixed)}` : ""}${s.cap < Infinity ? ` (cap ${BT.moneySimple(s.cap)})` : ""}</div>
         </div>
       `;
 
       $("st-bd").innerHTML = [
-        row("Client Charged", BT.money(charge), "pos"),
-        row("Stripe Processing Fee", "-" + BT.money(fee), "neg"),
-        row("Net Payout to Bank", BT.money(net), "pos", true),
-        row("Compare: PayPal Checkout (3.49%+$0.49)", "-" + BT.money(ppFee), ppFee > fee ? "neg" : ""),
-        row("Savings vs PayPal on This Invoice", BT.money(ppFee - fee), ppFee >= fee ? "pos" : "neg", true),
+        row("Client Charged", BT.money(s.charge), "pos"),
+        row("Stripe Processing Fee", "-" + BT.money(s.fee), "neg"),
+        row("Net Payout to Bank", BT.money(s.net), "pos", true),
+        row(`Compare: PayPal Checkout (${pp.pct.toFixed(2)}% + ${BT.moneySimple(pp.fixed)})`, "-" + BT.money(pp.fee), pp.fee > s.fee ? "neg" : ""),
+        row("Savings vs PayPal on This Invoice", BT.money(pp.fee - s.fee), pp.fee >= s.fee ? "pos" : "neg", true),
       ].join("");
+
+      const tip = $("st-tip");
+      if (tip) {
+        if (method !== "ach" && s.charge >= 625 && reg.code === "USD") {
+          const achFee = Math.min(s.cfg.achCap, s.charge * (s.cfg.achPct / 100));
+          tip.style.display = "block";
+          tip.innerHTML = `<strong>Save ${BT.money(s.fee - achFee)} on this invoice:</strong> Switching a US client to Stripe ACH caps your fee at just <strong>${BT.money(achFee)}</strong>.`;
+        } else if (fx) {
+          tip.style.display = "block";
+          tip.innerHTML = `<strong>International FX tip:</strong> Card FX + cross-border adds ~${((s.cfg.intlAddPct + s.cfg.fxAddPct)).toFixed(2)}%. On large cross-border invoices, a local bank rail (e.g., Wise/ACH/SEPA) typically saves 2%–3.5%.`;
+        } else {
+          tip.style.display = "none";
+        }
+      }
     }
+
     document.querySelectorAll("[data-st-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
         mode = btn.getAttribute("data-st-mode");
@@ -73,7 +74,7 @@
         calc();
       });
     });
-    ["st-amt", "st-method", "st-intl", "st-fx"].forEach((id) => {
+    ids.forEach((id) => {
       $(id)?.addEventListener("input", calc);
       $(id)?.addEventListener("change", calc);
     });
@@ -81,50 +82,59 @@
     calc();
   }
 
-  // PayPal Forward & Reverse Calculator
+  // PayPal Forward & Reverse Calculator (Regional + Hidden 3.5% FX Spread Toggle)
   function initPayPal() {
     if (!$("pp-bd")) return;
     let mode = "forward";
+    const ids = ["pp-amt", "pp-type", "pp-intl", "pp-fx"];
+    BT.restoreParams(ids);
+    BT.mountShareButton("pp-share", ids);
+
     function calc() {
       const amount = num("pp-amt", 250);
       const t = $("pp-type").value;
       const intl = $("pp-intl").checked;
-      let pct = 3.49, fixed = 0.49;
-      if (t === "card") { pct = 2.99; fixed = 0.49; }
-      else if (t === "qr") { pct = 2.29; fixed = 0.09; }
-      else if (t === "paylater") { pct = 4.99; fixed = 0.49; }
-      if (intl) pct += 1.5;
+      const fx = $("pp-fx")?.checked || false;
+      const reg = BT.getRegion();
 
-      let charge, fee, net;
-      if (mode === "forward") {
-        charge = amount;
-        fee = charge * (pct / 100) + fixed;
-        net = charge - fee;
-      } else {
-        net = amount;
-        charge = (net + fixed) / (1 - pct / 100);
-        fee = charge - net;
-      }
+      const p = BT.FEES.paypal(amount, mode, t, intl, fx, reg.code);
+      const s = BT.FEES.stripe(p.charge, "forward", "card", intl, fx, false, reg.code);
 
-      const stripeFee = charge * 0.029 + 0.3;
+      const badge = $("pp-region-badge");
+      if (badge) badge.textContent = `${reg.region} PayPal standard: ${p.cfg.checkoutPct}% + ${BT.moneySimple(p.cfg.checkoutFixed)} · intl +${p.cfg.intlAddPct}% · FX spread +${p.cfg.fxSpreadPct}%`;
+
       $("pp-hero").innerHTML = `
         <div>
           <div class="lbl">${mode === "forward" ? "You Receive (Net)" : "Request This Amount"}</div>
-          <div class="big">${BT.money(mode === "forward" ? net : charge)}</div>
+          <div class="big">${BT.money(mode === "forward" ? p.net : p.charge)}</div>
         </div>
         <div class="meta">
-          <div>PayPal fee: <strong>${BT.money(fee)}</strong></div>
-          <div>Rate: ${pct.toFixed(2)}% + $${fixed.toFixed(2)}</div>
+          <div>PayPal fee: <strong>${BT.money(p.fee)}</strong></div>
+          <div>Effective rate: ${p.pct.toFixed(2)}% + ${BT.moneySimple(p.fixed)}</div>
         </div>
       `;
       $("pp-bd").innerHTML = [
-        row("Sender Pays", BT.money(charge), "pos"),
-        row("PayPal Fee", "-" + BT.money(fee), "neg"),
-        row("You Keep", BT.money(net), "pos", true),
-        row("Compare: Stripe Domestic (2.9%+$0.30)", "-" + BT.money(stripeFee), ""),
-        row("Extra Cost vs Stripe", BT.money(fee - stripeFee), fee > stripeFee ? "neg" : "pos", true),
+        row("Sender Pays", BT.money(p.charge), "pos"),
+        row(`PayPal Fee${fx ? " (incl. 3.5% FX spread)" : ""}`, "-" + BT.money(p.fee), "neg"),
+        row("You Keep", BT.money(p.net), "pos", true),
+        row(`Compare: Stripe (${s.pct.toFixed(2)}%${s.fixed ? ` + ${BT.moneySimple(s.fixed)}` : ""})`, "-" + BT.money(s.fee), ""),
+        row("Extra Cost vs Stripe", BT.money(p.fee - s.fee), p.fee > s.fee ? "neg" : "pos", true),
       ].join("");
+
+      const tip = $("pp-tip");
+      if (tip) {
+        if (intl && !fx) {
+          tip.style.display = "block";
+          tip.innerHTML = `<strong>Don't miss currency conversion:</strong> If your client pays in another currency, toggle the <strong>+3.5% FX spread</strong> box above — PayPal typically charges 3%–4% on top of the cross-border fee.`;
+        } else if (fx) {
+          tip.style.display = "block";
+          tip.innerHTML = `<strong>FX Cost Warning:</strong> Currency conversion alone is costing you ~<strong>${BT.money(p.charge * (p.cfg.fxSpreadPct / 100))}</strong> on this payment.`;
+        } else {
+          tip.style.display = "none";
+        }
+      }
     }
+
     document.querySelectorAll("[data-pp-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
         mode = btn.getAttribute("data-pp-mode");
@@ -133,7 +143,7 @@
         calc();
       });
     });
-    ["pp-amt", "pp-type", "pp-intl"].forEach((id) => {
+    ids.forEach((id) => {
       $(id)?.addEventListener("input", calc);
       $(id)?.addEventListener("change", calc);
     });
@@ -144,6 +154,9 @@
   // Freelance Rate Calculator
   function initRate() {
     if (!$("fr-bd")) return;
+    const ids = ["fr-income", "fr-exp", "fr-tax", "fr-fee", "fr-vac", "fr-hrs"];
+    BT.restoreParams(ids);
+    BT.mountShareButton("fr-share", ids);
     function calc() {
       const targetNet = num("fr-income", 90000);
       const expenses = num("fr-exp", 6000);
@@ -179,7 +192,7 @@
         row(`Billable Hours / Year (${billableWeeks} wks × ${billHrs}h)`, `${totalBillableHrs.toLocaleString()} hrs`, ""),
       ].join("");
     }
-    ["fr-income", "fr-exp", "fr-tax", "fr-fee", "fr-vac", "fr-hrs"].forEach((id) => $(id)?.addEventListener("input", calc));
+    ids.forEach((id) => $(id)?.addEventListener("input", calc));
     window.addEventListener("bt:currency", calc);
     calc();
   }

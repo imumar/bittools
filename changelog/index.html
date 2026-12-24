@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 Seller &amp; Payment Fee Changelog | BitTools.cc</title>
+  <meta name="description" content="Log of all 2027 fee schedule updates and calculator formula fixes across Etsy, Shopify, Amazon FBA, eBay, TikTok Shop, Stripe, and PayPal on BitTools.cc.">
+  <link rel="canonical" href="https://bittools.cc/changelog/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="2027 Fee Changelog — BitTools.cc">
+  <meta property="og:description" content="Verified updates to marketplace and payment processor fee schedules on BitTools.cc for 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/changelog/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / 2027 Fee Changelog</div>
+    <div class="page-head">
+      <div>
+        <h1>2027 Fee Schedule Changelog</h1>
+        <p>Every update to BitTools.cc formulas, regional rates, and announced 2027 platform changes — documented transparently so you can trust the numbers.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cl-entry">
+        <div class="cl-date">December 24, 2026 · 2027 Schedule Rollout</div>
+        <h3>2027 Fee Changes Added Ahead of January Rollouts</h3>
+        <ul>
+          <li><strong>Amazon FBA US (Effective Jan 15 &amp; Feb 1, 2027):</strong> Added toggle for the announced <strong>+$0.19/unit average FBA fulfillment increase</strong> (enabled by default). The <strong>3.5% fuel &amp; logistics surcharge</strong> (from April 2026) remains active in 2027. Noted the new -$0.61/unit multi-unit quantity discount and Feb 1 storage overhaul (storage utilization surcharge removed; aged inventory merged into age-based storage; 28-day low-inventory threshold).</li>
+          <li><strong>Shopify (Effective Jan 1, 2027):</strong> Added toggle for <strong>Shopify Tax (0.35% per eligible order)</strong> as the $100,000 free allowance switches from annual reset to a <strong>lifetime global threshold</strong>.</li>
+          <li><strong>Etsy, eBay &amp; TikTok Shop (2027):</strong> Core announced US base rates remain unchanged ($0.20/6.5%/3%+$0.25 on Etsy; 13.6% most categories incl. Electronics/Computers on eBay; 6% standard baseline on TikTok Shop). Updated all titles, invoice numbering prefix (<code>INV-2027-001</code>), and regional schedules for 2027.</li>
+          <li><strong>Stripe &amp; PayPal (2027):</strong> Base card rates unchanged. Added note for PayPal's <em>Pay with Crypto</em> promo rate (0.99% through July 31, 2027 → 1.5% starting August 1, 2027) and Stripe add-on stacking / secondary lost-dispute fee dynamics.</li>
+        </ul>
+      </div>
+
+      <div class="cl-entry">
+        <div class="cl-date">December 24, 2026 · Major Accuracy &amp; Regional Upgrade</div>
+        <h3>Regional Processing Rates, Fee Fixes &amp; Honest Simulators</h3>
+        <ul>
+          <li><strong>eBay US:</strong> Corrected Electronics &amp; Computers Final Value Fee from 12.35% to <strong>13.6%</strong> (up to $7,500; 2.35% over $7,500). Fixed qualifying <strong>Athletic Shoes ≥$150</strong> (8% tier) to waive the $0.40 per-order fixed fee. Added Store discount toggle, international +1.65% surcharge, and break-even KPI cards.</li>
+          <li><strong>Etsy (Multi-Region):</strong> Replaced symbol-only currency switching with real regional Etsy Payments rates (US 3%+$0.25, UK 4%+£0.20 + 0.48% regulatory, EU 4%+€0.30, CA 3%+CA$0.25 + 0.50% regulatory, AU 3%+A$0.25). Fixed break-even solver to return exact <em>item listing price</em> and handle the $100 USD Offsite Ads cap accurately.</li>
+          <li><strong>Etsy vs. Shopify Comparator:</strong> Exposed the previously fixed 20% Offsite Ads order share as an interactive slider, added shipping charged, annual vs. monthly Shopify billing toggle, and optional monthly Shopify ad/CAC spend.</li>
+          <li><strong>TikTok Shop US:</strong> Modeled the <strong>20% Refund Administration Fee (capped at $5/SKU)</strong> inside the refund reserve, added Shop Ads / GMV Max %, creator sample seeding cost per unit, and 4% promo LIVE auction tier.</li>
+          <li><strong>Stripe &amp; PayPal:</strong> Added real regional domestic/international rates (US, UK, EU, CA, AU, IN), Stripe Invoicing (+0.4%), and PayPal's <strong>+3.5% currency conversion FX spread</strong> toggle.</li>
+          <li><strong>PDF Invoice Generator:</strong> Added Tax/VAT/GST labels, % or flat discounts, Tax ID / PO#, local saved invoice history with auto-incrementing numbering, clean PDF filename on print, and 1-click Stripe / ACH / PayPal fee gross-up.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+</body>
+</html>

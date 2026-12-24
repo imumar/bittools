@@ -1,10 +1,20 @@
-# Netlify redirects — cleanly forward old imumar/bittools routes so zero backlinks 404
+# Netlify redirects — explicitly handle case-sensitive legacy imumar/bittools routes
+# Note: Netlify _redirects matching is strictly case-sensitive!
+/DevTools/*            /                         301
+/DevTools              /                         301
+/devtools/*            /                         301
 /dev*                  /                         301
+/textTools/*           /invoice-generator/       301
+/textTools             /invoice-generator/       301
+/texttools/*           /invoice-generator/       301
 /text*                 /invoice-generator/       301
+/health/*              /                         301
 /health*               /                         301
+/finance/*             /freelance-rate-calculator/ 301
 /finance*              /freelance-rate-calculator/ 301
 /blogs/*               /                         301
-/about.html            /privacy/                 301
+/Blogs/*               /                         301
+/about.html            /about/                   301
 /privacy.html          /privacy/                 301
 /terms.html            /privacy/                 301
-/contact.html          /toolkit/                 301
+/contact.html          /about/#contact           301

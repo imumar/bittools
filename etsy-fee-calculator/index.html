@@ -3,10 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Etsy Fee &amp; Profit Calculator (2026) — Incl. Offsite Ads &amp; Tax | BitTools.cc</title>
-  <meta name="description" content="Accurate 2026 Etsy seller fee calculator: $0.20 listing, 6.5% transaction, 3%+$0.25 processing (incl. sales tax), and 12%/15% Offsite Ads with $100 cap + break-even solver.">
+  <title>Etsy Fee &amp; Profit Calculator (2027) — US, UK, EU, CA &amp; AU | BitTools.cc</title>
+  <meta name="description" content="Accurate 2027 Etsy seller fee calculator with regional Etsy Payments (US, UK, EU, Canada, Australia), regulatory fees, Offsite Ads cap, and exact item break-even price solver.">
   <link rel="canonical" href="https://bittools.cc/etsy-fee-calculator/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="Etsy Fee &amp; Profit Calculator (2027) — Regional Rates &amp; Break-Even Solver">
+  <meta property="og:description" content="Calculate listing, 6.5% transaction, regional Etsy Payments + regulatory fees, and Offsite Ads (12%/15% cap $100) with exact item pricing math.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/etsy-fee-calculator/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/css/styles.css">
   <script type="application/ld+json">
   {
@@ -19,6 +25,16 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Why is my Etsy payout lower than expected?", "acceptedAnswer": { "@type": "Answer", "text": "Most sellers forget Etsy Payments applies to buyer sales tax and shipping, omit regulatory operating fees (UK 0.48%, Canada 0.5%), or underestimate the 12%–15% Offsite Ads fee triggered within 30 days of an ad click." } },
+      { "@type": "Question", "name": "How does the $100 Etsy Offsite Ads cap work?", "acceptedAnswer": { "@type": "Answer", "text": "Etsy caps the Offsite Ads fee at $100 USD per order (roughly £80/€90 equivalent). That cap kicks in on orders above $666.67 at 15% or $833.33 at 12%." } }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header id="bt-header"></header>
@@ -26,11 +42,15 @@
     <div class="breadcrumb"><a href="/">BitTools</a> / Etsy Fee Calculator</div>
     <div class="page-head">
       <div>
-        <h1>Etsy Fee &amp; Profit Calculator (2026)</h1>
-        <p>Exact US seller fees including listing renewal, 6.5% transaction, 3% + $0.25 payment processing (calculated on sales tax too), and Offsite Ads cap.</p>
+        <h1>Etsy Fee &amp; Profit Calculator (2027)</h1>
+        <p>Exact regional Etsy fees including listing renewal, 6.5% transaction, Etsy Payments (applied on sales tax too), regulatory fees, and Offsite Ads cap.</p>
       </div>
-      <a href="/compare/etsy-vs-shopify/" class="btn">Compare vs Shopify →</a>
+      <div class="btn-group" id="etsy-share">
+        <a href="/compare/etsy-vs-shopify/" class="btn">Compare vs Shopify →</a>
+      </div>
     </div>
+
+    <div class="region-pill" id="etsy-region-badge">US Etsy Payments: 3% + $0.25</div>
 
     <div class="calc-layout">
       <section class="card">
@@ -40,7 +60,7 @@
           <div class="field"><label for="e-gift">Gift Wrap Charged</label><input type="number" id="e-gift" value="0" step="0.5" min="0"></div>
           <div class="field"><label for="e-cogs">Product Cost (COGS)</label><input type="number" id="e-cogs" value="12" step="0.5" min="0"></div>
           <div class="field"><label for="e-ship-cost">Shipping Label Cost</label><input type="number" id="e-ship-cost" value="4.75" step="0.25" min="0"></div>
-          <div class="field"><label for="e-tax">Buyer Sales Tax (%)</label><input type="number" id="e-tax" value="7" step="0.5" min="0"></div>
+          <div class="field"><label for="e-tax">Buyer Sales Tax / VAT (%)</label><input type="number" id="e-tax" value="7" step="0.5" min="0"></div>
         </div>
         <div class="field">
           <label for="e-offsite">Offsite Ads Fee</label>
@@ -50,7 +70,7 @@
             <option value="12">12% (Shop $10k+/yr mandatory)</option>
           </select>
         </div>
-        <label class="check-row"><input type="checkbox" id="e-listing" checked> Include $0.20 listing / auto-renewal fee</label>
+        <label class="check-row"><input type="checkbox" id="e-listing" checked> Include listing / auto-renewal fee ($0.20 USD equiv.)</label>
       </section>
 
       <section class="card">
@@ -64,15 +84,17 @@
 
     <section class="seo-grid">
       <article class="seo-article">
-        <h2>2026 Etsy Fee Formula Explained</h2>
+        <h2>2027 Etsy Fee Formula by Region</h2>
         <ul>
-          <li><strong>Listing fee:</strong> $0.20 per item listed or renewed after a sale.</li>
-          <li><strong>Transaction fee:</strong> 6.5% applied to item price + shipping + gift wrap (excludes US sales tax).</li>
-          <li><strong>Etsy Payments processing (US):</strong> 3% + $0.25 applied to the full total <em>including</em> buyer sales tax.</li>
-          <li><strong>Offsite Ads:</strong> 15% if under $10,000 trailing 12-month sales (optional), or 12% once over $10,000 (mandatory permanently), capped at $100 per order.</li>
+          <li><strong>Listing fee:</strong> $0.20 USD per item listed or renewed after a sale (converted locally in your bank currency).</li>
+          <li><strong>Transaction fee:</strong> 6.5% applied to item price + shipping + gift wrap.</li>
+          <li><strong>Etsy Payments processing:</strong> US 3% + $0.25 · UK 4% + £0.20 · EU 4% + €0.30 · Canada 3% + CA$0.25 · Australia 3% + A$0.25 — calculated on the full checkout total <em>including</em> sales tax/VAT.</li>
+          <li><strong>Regulatory Operating Fee:</strong> Applies in select countries (e.g., UK 0.48%, Canada 0.50%). Switch region in the top bar to apply automatically.</li>
+          <li><strong>Offsite Ads:</strong> 15% under $10k/yr (optional) or 12% at $10k+/yr (mandatory), capped at $100 USD per order.</li>
         </ul>
         <div class="faq">
-          <details open><summary>Why is my Etsy payout lower than expected?</summary><p>Most sellers forget to apply the 3% processing fee on sales tax and shipping, or accidentally underestimate the 12%–15% Offsite Ads fee on repeat orders within 30 days of an ad click.</p></details>
+          <details open><summary>Why is my Etsy payout lower than expected?</summary><p>Most sellers forget to apply processing fees on buyer sales tax and shipping, omit regulatory operating fees (UK/Canada), or underestimate the 12%–15% Offsite Ads fee on repeat orders within 30 days of an ad click.</p></details>
+          <details><summary>How is the Break-Even Item Price calculated?</summary><p>Our solver calculates the exact <strong>item listing price</strong> (subtracting your charged shipping and gift wrap) and switches automatically to piecewise math once Offsite Ads hits its $100 USD cap.</p></details>
         </div>
       </article>
       <aside id="bt-related"></aside>

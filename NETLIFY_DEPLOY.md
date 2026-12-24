@@ -38,7 +38,7 @@ Edit **only** `js/config.js`:
    - `/stripe-fee-calculator/`
 2. **Bing Webmaster Tools:** Import from Search Console in 1 click (feeds Bing, DuckDuckGo & ChatGPT search).
 3. **High-Converting Seed Posts (Zero Ad Spend):**
-   - `r/EtsySellers` — helpful fee breakdown showing exact 2026 tax + Offsite Ads math
+   - `r/EtsySellers` — helpful fee breakdown showing exact 2027 tax + Offsite Ads math
    - `r/TikTokShop` — "Before giving creators 20% commission, check your break-even affiliate %"
    - `r/freelance` — "Free zero-signup PDF invoice builder + ACH vs Stripe fee math"
    - Pinterest pins pointing to `/etsy-fee-calculator/` and `/compare/etsy-vs-shopify/` (Etsy sellers *live* on Pinterest — evergreen free pull traffic!).

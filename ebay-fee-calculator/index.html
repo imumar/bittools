@@ -3,17 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>eBay Seller Fee Calculator (2026 Final Value Fee) | BitTools.cc</title>
-  <meta name="description" content="Calculate 2026 eBay Final Value Fees (incl. $7,500 drop to 2.35%), $0.30/$0.40 per-order fees, promoted listing ads, and sales tax fee impact.">
+  <title>eBay Seller Fee Calculator (2027 Final Value Fee) | BitTools.cc</title>
+  <meta name="description" content="Updated 2027 eBay US fee calculator: 13.6% most categories (incl. Electronics/Computers), 8% Athletic Shoes ≥$150 (no order fee), $0.30/$0.40 fixed fee, promoted ads, and break-even price.">
   <link rel="canonical" href="https://bittools.cc/ebay-fee-calculator/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="eBay Seller Fee Calculator (2027 Final Value Fee)">
+  <meta property="og:description" content="Verified 2027 US Final Value Fees including Electronics 13.6%, Sneakers ≥$150 order-fee exemption, Store discounts, and international fees.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/ebay-fee-calculator/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "eBay Seller Fee Calculator",
+    "url": "https://bittools.cc/ebay-fee-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
   <header id="bt-header"></header>
   <main class="container">
     <div class="breadcrumb"><a href="/">BitTools</a> / eBay Fee Calculator</div>
-    <div class="page-head"><div><h1>eBay Seller Fee Calculator (2026)</h1><p>Exact US Final Value Fee applied to item + shipping + sales tax, including the $0.30 / $0.40 order fee and promoted listing percentage.</p></div></div>
+    <div class="page-head">
+      <div>
+        <h1>eBay Seller Fee Calculator (2027)</h1>
+        <p>Verified US Final Value Fee applied to item + shipping + sales tax, including the $0.30/$0.40 order fee, Athletic Shoes ≥$150 exemption, and promoted listing ads.</p>
+      </div>
+      <div class="btn-group" id="ebay-share"></div>
+    </div>
 
     <div class="calc-layout">
       <section class="card">
@@ -26,27 +49,33 @@
           <div class="field"><label for="eb-ad">Promoted Listing Ad (%)</label><input type="number" id="eb-ad" value="0" step="0.5"></div>
         </div>
         <div class="field">
-          <label for="eb-cat">eBay Category Fee Tier</label>
+          <label for="eb-cat">eBay Category Fee Tier (US 2027)</label>
           <select id="eb-cat">
-            <option value="13.6" selected>Most Categories (13.6% up to $7,500)</option>
-            <option value="15.3">Books / Movies / Music (15.3%)</option>
-            <option value="12.35">Electronics / Computers (12.35%)</option>
-            <option value="8">Athletic Shoes ≥$150 (8%)</option>
+            <option value="13.6" selected>Most Categories / Electronics &amp; Computers (13.6% up to $7,500)</option>
+            <option value="15.3">Books / Movies / Music (15.3% up to $7,500)</option>
+            <option value="8" data-shoes="1">Athletic Shoes ≥$150 (8% · no per-order fee)</option>
             <option value="3">Heavy Equipment / Special (3%)</option>
           </select>
         </div>
+        <label class="check-row"><input type="checkbox" id="eb-store"> eBay Store subscriber discount (approx. −0.9% FVF)</label>
+        <label class="check-row"><input type="checkbox" id="eb-intl"> International buyer/shipping surcharge (+1.65%)</label>
       </section>
       <section class="card">
         <div id="ebay-hero" class="result-hero"></div>
         <div id="ebay-bd" class="breakdown-list"></div>
+        <div id="ebay-kpis" class="kpi-row"></div>
       </section>
     </div>
 
     <div id="bt-partner" data-partner="shopify"></div>
     <section class="seo-grid">
       <article class="seo-article">
-        <h2>How eBay Calculates the Per-Order Fee</h2>
-        <p>eBay charges <strong>$0.30</strong> per order when total order value (including shipping &amp; sales tax) is $10.00 or less, and <strong>$0.40</strong> above $10.00. Any portion of a single item above $7,500 is billed at a reduced <strong>2.35%</strong> fee rate.</p>
+        <h2>2027 eBay Fee Rules You Shouldn't Miss</h2>
+        <ul>
+          <li><strong>Electronics &amp; Computers:</strong> Standard consumer electronics, computers/tablets, and cell phones are <strong>13.6%</strong> up to $7,500 (not the older 12.35% rate still shown on outdated calculators), dropping to <strong>2.35%</strong> on any portion above $7,500.</li>
+          <li><strong>Per-Order Fixed Fee:</strong> $0.30 for orders ≤$10.00 and $0.40 above $10.00 (including shipping &amp; sales tax).</li>
+          <li><strong>Athletic Shoes ≥$150:</strong> Charged a reduced <strong>8%</strong> final value fee with the per-order fixed fee waived.</li>
+        </ul>
       </article>
       <aside id="bt-related"></aside>
     </section>
