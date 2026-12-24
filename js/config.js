@@ -42,9 +42,9 @@ window.BITTOOLS_CONFIG = {
       badge: "Expense & Tax Automation",
       title: "Stop losing tax deductions in messy receipts",
       desc: "Auto-scan receipts, track COGS, shipping, and software expenses in seconds for freelancers and online sellers.",
-      cta: "Explore Receipt Tracking",
-      url: "/toolkit/#recommended", // Replace with your Tolt/SparkReceipt 60% recurring link
-      isAffiliate: false,
+      cta: "Try SparkReceipt Free",
+      url: "https://sparkreceipt.com/?ref=mohammad",
+      isAffiliate: true,
     },
     funnels: {
       name: "Systeme.io",
