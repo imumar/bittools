@@ -14,7 +14,7 @@ window.BITTOOLS_CONFIG = {
 
   // 1. Optional cookieless analytics (Cloudflare Web Analytics or Plausible)
   analytics: {
-    cloudflareToken: "",
+    cloudflareToken: "5dd6f0f82b95496d98703a1d05aa48e3",
     plausibleDomain: "",
   },
 

@@ -606,7 +606,7 @@
     }
     if (CFG.analytics?.cloudflareToken) {
       const s = document.createElement("script");
-      s.defer = true;
+      s.type = "module";
       s.src = "https://static.cloudflareinsights.com/beacon.min.js";
       s.setAttribute("data-cf-beacon", JSON.stringify({ token: CFG.analytics.cloudflareToken }));
       document.head.appendChild(s);
