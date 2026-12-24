@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freelance Hourly Rate &amp; Monthly Retainer Calculator | BitTools.cc</title>
+  <meta name="description" content="Calculate your minimum sustainable freelance hourly rate, day rate, and monthly retainer after self-employment taxes, overhead, vacation, and payment fees.">
+  <link rel="canonical" href="https://bittools.cc/freelance-rate-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / Freelance Rate Calculator</div>
+    <div class="page-head"><div><h1>Freelance Rate &amp; Retainer Calculator</h1><p>Work backward from the take-home income you actually want — accounting for taxes, overhead, unpaid weeks, and Stripe/PayPal fees.</p></div><a href="/invoice-generator/" class="btn btn-primary">Send Invoice →</a></div>
+
+    <div class="calc-layout">
+      <section class="card">
+        <div class="field-grid">
+          <div class="field"><label for="fr-income">Desired Take-Home / Yr</label><input type="number" id="fr-income" value="90000" step="1000"></div>
+          <div class="field"><label for="fr-exp">Annual Expenses / Tools</label><input type="number" id="fr-exp" value="6000" step="500"></div>
+          <div class="field"><label for="fr-tax">Effective Tax Rate (%)</label><input type="number" id="fr-tax" value="28" step="1"></div>
+          <div class="field"><label for="fr-fee">Payment Fees (%)</label><input type="number" id="fr-fee" value="3.0" step="0.1"></div>
+          <div class="field"><label for="fr-vac">Unpaid Vacation / Sick Wks</label><input type="number" id="fr-vac" value="4" min="0" max="20"></div>
+          <div class="field"><label for="fr-hrs">Billable Hours / Week</label><input type="number" id="fr-hrs" value="25" min="5" max="60"></div>
+        </div>
+      </section>
+      <section class="card">
+        <div id="fr-hero" class="result-hero"></div>
+        <div id="fr-bd" class="breakdown-list"></div>
+      </section>
+    </div>
+
+    <div id="bt-partner" data-partner="accounting"></div>
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>Why Freelancers Underprice by 40%</h2>
+        <p>Comparing a salaried job to freelancing by dividing salary by 2,080 hours misses self-employment tax, software subscriptions, sales/admin hours (typically 30–40% of your week is unbillable), and payment fees. Charging based on <strong>25 billable hours/week</strong> gives you an honest survival baseline.</p>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/tools/payments.js"></script>
+</body>
+</html>

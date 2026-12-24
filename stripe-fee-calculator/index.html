@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stripe Fee Calculator (2026) — Forward &amp; Reverse Gross-Up | BitTools.cc</title>
+  <meta name="description" content="Calculate exact 2026 Stripe processing fees (2.9%+$0.30, +1.5% international, +1% FX, 0.8% ACH capped at $5) and reverse-calculate how much to charge clients.">
+  <link rel="canonical" href="https://bittools.cc/stripe-fee-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / Stripe Fee Calculator</div>
+    <div class="page-head">
+      <div>
+        <h1>Stripe Fee &amp; Reverse Gross-Up Calculator</h1>
+        <p>Find out exactly what Stripe keeps — or calculate the exact invoice total to charge so you keep 100% of your quote.</p>
+      </div>
+      <a href="/invoice-generator/" class="btn btn-primary">Create PDF Invoice →</a>
+    </div>
+
+    <div class="calc-layout">
+      <section class="card">
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-st-mode="forward">I'm charging X → Net</button>
+          <button type="button" class="tab-btn" data-st-mode="reverse">I want to keep X → Charge</button>
+        </div>
+        <div class="field">
+          <label for="st-amt" id="st-amt-lbl">Invoice / Charge Amount</label>
+          <input type="number" id="st-amt" value="250" step="1" min="0">
+        </div>
+        <div class="field">
+          <label for="st-method">Payment Method (US)</label>
+          <select id="st-method">
+            <option value="card" selected>Online Card (2.9% + $0.30)</option>
+            <option value="ach">ACH Direct Debit (0.8%, capped at $5)</option>
+            <option value="terminal">In-Person Terminal (2.7% + $0.05)</option>
+          </select>
+        </div>
+        <label class="check-row"><input type="checkbox" id="st-intl"> International card (+1.5%)</label>
+        <label class="check-row"><input type="checkbox" id="st-fx"> Currency conversion (+1.0%)</label>
+      </section>
+      <section class="card">
+        <div id="st-hero" class="result-hero"></div>
+        <div id="st-bd" class="breakdown-list"></div>
+      </section>
+    </div>
+
+    <div id="bt-partner" data-partner="payments"></div>
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>The Reverse Stripe Fee Formula</h2>
+        <p>If you simply add 2.9% on top of a $1,000 invoice ($1,029), Stripe charges 2.9% on the extra $29 too — leaving you short. The exact formula is <code>(Desired Net + $0.30) ÷ (1 − 0.029)</code>.</p>
+        <p><strong>Pro tip for freelancers:</strong> For invoices over <strong>$625</strong>, switching a US client from credit card to <strong>ACH Direct Debit</strong> caps Stripe's fee at just <strong>$5.00</strong> — saving $13+ on a $625 invoice and $140+ on a $5,000 retainer.</p>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/tools/payments.js"></script>
+</body>
+</html>

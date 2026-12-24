@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eBay Seller Fee Calculator (2026 Final Value Fee) | BitTools.cc</title>
+  <meta name="description" content="Calculate 2026 eBay Final Value Fees (incl. $7,500 drop to 2.35%), $0.30/$0.40 per-order fees, promoted listing ads, and sales tax fee impact.">
+  <link rel="canonical" href="https://bittools.cc/ebay-fee-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / eBay Fee Calculator</div>
+    <div class="page-head"><div><h1>eBay Seller Fee Calculator (2026)</h1><p>Exact US Final Value Fee applied to item + shipping + sales tax, including the $0.30 / $0.40 order fee and promoted listing percentage.</p></div></div>
+
+    <div class="calc-layout">
+      <section class="card">
+        <div class="field-grid">
+          <div class="field"><label for="eb-price">Item Sale Price</label><input type="number" id="eb-price" value="60" step="1"></div>
+          <div class="field"><label for="eb-ship-chg">Shipping Charged</label><input type="number" id="eb-ship-chg" value="8" step="0.5"></div>
+          <div class="field"><label for="eb-cogs">Item Cost (COGS)</label><input type="number" id="eb-cogs" value="20" step="0.5"></div>
+          <div class="field"><label for="eb-ship-cost">Actual Shipping Label</label><input type="number" id="eb-ship-cost" value="7.2" step="0.25"></div>
+          <div class="field"><label for="eb-tax">Buyer Sales Tax (%)</label><input type="number" id="eb-tax" value="7" step="0.5"></div>
+          <div class="field"><label for="eb-ad">Promoted Listing Ad (%)</label><input type="number" id="eb-ad" value="0" step="0.5"></div>
+        </div>
+        <div class="field">
+          <label for="eb-cat">eBay Category Fee Tier</label>
+          <select id="eb-cat">
+            <option value="13.6" selected>Most Categories (13.6% up to $7,500)</option>
+            <option value="15.3">Books / Movies / Music (15.3%)</option>
+            <option value="12.35">Electronics / Computers (12.35%)</option>
+            <option value="8">Athletic Shoes ≥$150 (8%)</option>
+            <option value="3">Heavy Equipment / Special (3%)</option>
+          </select>
+        </div>
+      </section>
+      <section class="card">
+        <div id="ebay-hero" class="result-hero"></div>
+        <div id="ebay-bd" class="breakdown-list"></div>
+      </section>
+    </div>
+
+    <div id="bt-partner" data-partner="shopify"></div>
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>How eBay Calculates the Per-Order Fee</h2>
+        <p>eBay charges <strong>$0.30</strong> per order when total order value (including shipping &amp; sales tax) is $10.00 or less, and <strong>$0.40</strong> above $10.00. Any portion of a single item above $7,500 is billed at a reduced <strong>2.35%</strong> fee rate.</p>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/tools/marketplace.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# BitTools.cc
+
+> Free, 100% browser-based seller fee calculators, cross-platform profit comparison tools, and a branded PDF invoice generator for Etsy, Shopify, Amazon FBA, eBay, TikTok Shop, Stripe, PayPal, and freelancers. Updated for 2026 fee rates.
+
+## Marketplace Fee Calculators
+- [Profit Comparator Home](https://bittools.cc/): Compare net profit per order side-by-side across Shopify, Etsy, TikTok Shop, eBay, and Amazon FBA.
+- [Etsy Fee & Profit Calculator](https://bittools.cc/etsy-fee-calculator/): 2026 listing ($0.20), 6.5% transaction, 3%+$0.25 processing (incl. sales tax), and Offsite Ads (12%/15% capped at $100).
+- [Shopify Fee & Margin Calculator](https://bittools.cc/shopify-fee-calculator/): Basic, Grow, and Advanced plan processing rates, international fees, and break-even vs. Etsy.
+- [Amazon FBA Profit Calculator](https://bittools.cc/amazon-fba-calculator/): Referral fees (8%–17%, $0.30 min), FBA fulfillment cost, ad ACOS %, and ROI %.
+- [eBay Seller Fee Calculator](https://bittools.cc/ebay-fee-calculator/): Final Value Fee (with $7,500 threshold drop to 2.35%), $0.30/$0.40 per-order fee, and promoted ads.
+- [TikTok Shop Fee Calculator](https://bittools.cc/tiktok-shop-fee-calculator/): Standard 6% commission, creator affiliate commission %, and 1,000-unit profit projections.
+- [Etsy vs. Shopify Comparison](https://bittools.cc/compare/etsy-vs-shopify/): Interactive break-even simulator calculating exact annual savings switching platforms.
+
+## Payment Processing & Freelance Tools
+- [Stripe Fee & Reverse Calculator](https://bittools.cc/stripe-fee-calculator/): Domestic, international (+1.5%), currency conversion (+1%), ACH, and reverse gross-up math.
+- [PayPal Fee & Reverse Calculator](https://bittools.cc/paypal-fee-calculator/): Checkout/Venmo (3.49%+$0.49), standard card (2.99%+$0.49), cross-border fees, and vs. Stripe comparison.
+- [Free Branded PDF Invoice Generator](https://bittools.cc/invoice-generator/): Client-side invoice maker with logo upload, taxes, discounts, auto-save, and clean PDF printing.
+- [Freelance Rate & Retainer Calculator](https://bittools.cc/freelance-rate-calculator/): Calculate minimum hourly, day, and monthly retainer rates after taxes, overhead, and payment fees.
+
+## Digital Toolkit & Policies
+- [Pro Seller & Freelancer Pack](https://bittools.cc/toolkit/): $29 one-time downloadable spreadsheet & template bundle.
+- [Privacy & Affiliate Disclosure](https://bittools.cc/privacy/): Client-side privacy policy and FTC disclosure.

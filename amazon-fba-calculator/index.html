@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazon FBA Fee &amp; Profit Margin Calculator (2026) | BitTools.cc</title>
+  <meta name="description" content="Calculate Amazon US referral fees (8%–17%, $0.30 min), FBA fulfillment cost, PPC ACOS ad spend, ROI %, break-even ACOS, and net profit per unit.">
+  <link rel="canonical" href="https://bittools.cc/amazon-fba-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / Amazon FBA Calculator</div>
+    <div class="page-head"><div><h1>Amazon FBA Fee &amp; Profit Calculator</h1><p>Check unit margin, ROI on landed cost, and break-even PPC ACOS before ordering inventory.</p></div></div>
+
+    <div class="calc-layout">
+      <section class="card">
+        <div class="field-grid">
+          <div class="field"><label for="a-price">Sale Price</label><input type="number" id="a-price" value="34.99" step="0.5"></div>
+          <div class="field">
+            <label for="a-cat">Category Referral Fee</label>
+            <select id="a-cat">
+              <option value="15" selected>Standard (15% — Home, Kitchen, Toys)</option>
+              <option value="8">Consumer Electronics (8%)</option>
+              <option value="12">Industrial / Tools (12%)</option>
+              <option value="17">Clothing &amp; Apparel (17%)</option>
+            </select>
+          </div>
+          <div class="field"><label for="a-fba">FBA Fulfillment Fee</label><input type="number" id="a-fba" value="4.75" step="0.25"></div>
+          <div class="field"><label for="a-cogs">Product COGS</label><input type="number" id="a-cogs" value="8.5" step="0.25"></div>
+          <div class="field"><label for="a-inbound">Inbound Freight / Unit</label><input type="number" id="a-inbound" value="1.25" step="0.25"></div>
+          <div class="field"><label for="a-acos">Ad Spend / ACOS (%)</label><input type="number" id="a-acos" value="12" step="1"></div>
+        </div>
+        <div class="field">
+          <label for="a-plan">Selling Plan</label>
+          <select id="a-plan">
+            <option value="pro" selected>Professional ($39.99/mo · no per-item fee)</option>
+            <option value="indiv">Individual (+$0.99 per unit sold)</option>
+          </select>
+        </div>
+      </section>
+      <section class="card">
+        <div id="amz-hero" class="result-hero"></div>
+        <div id="amz-bd" class="breakdown-list"></div>
+        <div id="amz-kpis" class="kpi-row"></div>
+      </section>
+    </div>
+
+    <div id="bt-partner" data-partner="accounting"></div>
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>Rule of Thumb for Healthy FBA Unit Economics</h2>
+        <p>Aim for <strong>at least 30% net margin before PPC</strong> and <strong>100%+ ROI on landed cost</strong>. If your break-even ACOS is below 20%, launching on Amazon ads will likely erode margin unless you raise price or differentiate the bundle.</p>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/tools/marketplace.js"></script>
+</body>
+</html>

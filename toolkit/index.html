@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pro Seller &amp; Freelancer Toolkit Pack ($29) | BitTools.cc</title>
+  <meta name="description" content="Download the complete pricing spreadsheet, 12 editable invoice &amp; contract templates, and profit-tracking toolkit for online sellers and freelancers.">
+  <link rel="canonical" href="https://bittools.cc/toolkit/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / Pro Pack</div>
+    <div class="page-head">
+      <div>
+        <h1>Stop guessing margins &amp; chasing late invoices.</h1>
+        <p>All calculators stay free forever. Upgrade once for the downloadable spreadsheet &amp; legal/client template kit built for Etsy, Shopify, Amazon sellers, and freelancers.</p>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <span class="tool-tag tag-pay">Always Free</span>
+        <div class="price-amt">$0</div>
+        <p style="color:var(--text-muted);margin:0;">Every online calculator and the single-page PDF invoice builder.</p>
+        <ul>
+          <li>Etsy, Shopify, Amazon, eBay &amp; TikTok calculators</li>
+          <li>Stripe &amp; PayPal reverse fee math</li>
+          <li>Free PDF invoice generator (local auto-save)</li>
+          <li>No account required</li>
+        </ul>
+        <a href="/" class="btn">Use Free Calculators</a>
+      </div>
+
+      <div class="price-card featured">
+        <span class="tool-tag tag-market">Most Popular · Instant Download</span>
+        <div class="price-amt">$29 <span style="font-size:0.9rem;font-weight:600;color:var(--text-muted);">one-time</span></div>
+        <p style="color:var(--text-muted);margin:0;">The complete offline Seller &amp; Freelancer Profit + Billing Bundle.</p>
+        <ul>
+          <li><strong>50-SKU Multi-Platform Pricing Sheet</strong> (Excel &amp; Google Sheets)</li>
+          <li><strong>12 Branded Invoice, Quote &amp; Proposal Templates</strong></li>
+          <li><strong>Freelance Scope-of-Work &amp; Late-Fee Clause Kit</strong></li>
+          <li><strong>30-Day Late Payment Email Chase Sequence</strong></li>
+          <li>Lifetime fee-rate formula updates included</li>
+        </ul>
+        <a href="mailto:contact@bittools.cc?subject=BitTools%20Pro%20Pack%20($29)" id="tk-buy-btn" class="btn btn-primary">Get Instant Access — $29 →</a>
+      </div>
+    </div>
+
+    <section class="card" id="recommended">
+      <h2 style="margin:0 0 6px;font-size:1.25rem;">Recommended Stack for Keeping More Profit</h2>
+      <p style="margin:0 0 14px;color:var(--text-muted);font-size:0.9rem;">Tools we recommend to cut marketplace fees, automate receipts, and own your audience. Some links may become affiliate links (disclosed on <a href="/privacy/">Privacy &amp; Disclosure</a>).</p>
+      <div class="tool-grid" id="rec-grid"></div>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cfg = window.BITTOOLS_CONFIG;
+      const buyBtn = document.getElementById("tk-buy-btn");
+      if (cfg.toolkitProduct?.checkoutUrl && cfg.toolkitProduct.checkoutUrl !== "/toolkit/") {
+        buyBtn.href = cfg.toolkitProduct.checkoutUrl;
+        buyBtn.target = "_blank";
+        buyBtn.rel = "noopener";
+      }
+      const grid = document.getElementById("rec-grid");
+      grid.innerHTML = Object.values(cfg.partners || {}).map((p) => {
+        const rel = p.isAffiliate ? ' rel="sponsored noopener" target="_blank"' : "";
+        return `<div class="tool-card" style="cursor:default;">
+          <span class="tool-tag tag-biz">${window.BT.esc(p.badge)}</span>
+          <h3>${window.BT.esc(p.name)}</h3>
+          <p>${window.BT.esc(p.desc)}</p>
+          <div style="margin-top:14px;"><a href="${window.BT.esc(p.url)}" class="btn btn-sm btn-primary"${rel}>${window.BT.esc(p.cta)} →</a></div>
+        </div>`;
+      }).join("");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopify Fee &amp; Profit Margin Calculator (2026 Plans) | BitTools.cc</title>
+  <meta name="description" content="Calculate Shopify Basic, Grow, and Advanced processing fees, international surcharges, 3rd-party gateway fees, and exact break-even order volume vs. Etsy.">
+  <link rel="canonical" href="https://bittools.cc/shopify-fee-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / Shopify Fee Calculator</div>
+    <div class="page-head">
+      <div>
+        <h1>Shopify Fee &amp; Profit Margin Calculator</h1>
+        <p>Compare Basic, Grow, and Advanced plan rates and see the exact number of orders where Shopify beats Etsy.</p>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <section class="card">
+        <div class="field">
+          <label for="s-plan">Shopify Plan (Annual Billing Rates)</label>
+          <select id="s-plan">
+            <option value="basic" selected>Basic — $29/mo (2.9% + $0.30)</option>
+            <option value="grow">Grow — $79/mo (2.7% + $0.30)</option>
+            <option value="adv">Advanced — $299/mo (2.5% + $0.30)</option>
+          </select>
+        </div>
+        <div class="field-grid">
+          <div class="field"><label for="s-price">Item Sale Price</label><input type="number" id="s-price" value="55" step="0.5"></div>
+          <div class="field"><label for="s-ship-chg">Shipping Charged</label><input type="number" id="s-ship-chg" value="7" step="0.5"></div>
+          <div class="field"><label for="s-cogs">COGS</label><input type="number" id="s-cogs" value="18" step="0.5"></div>
+          <div class="field"><label for="s-ship-cost">Shipping Label Cost</label><input type="number" id="s-ship-cost" value="6" step="0.25"></div>
+          <div class="field"><label for="s-orders">Orders Per Month</label><input type="number" id="s-orders" value="60" min="1"></div>
+        </div>
+        <label class="check-row"><input type="checkbox" id="s-intl"> International card (+1.0%)</label>
+        <label class="check-row"><input type="checkbox" id="s-tp"> Using 3rd-party gateway (not Shopify Payments: +2% / +1% / +0.6%)</label>
+      </section>
+
+      <section class="card">
+        <div id="shop-hero" class="result-hero"></div>
+        <div id="shop-bd" class="breakdown-list"></div>
+        <div id="shop-kpis" class="kpi-row"></div>
+      </section>
+    </div>
+
+    <div id="bt-partner" data-partner="seo"></div>
+
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>When Should You Upgrade from Basic to Grow?</h2>
+        <p>The Grow plan saves <strong>0.2% per transaction</strong> vs Basic while costing <strong>$50/mo more</strong> (annual billing). You break even on the upgrade around <strong>$25,000/month in card volume</strong>.</p>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/tools/marketplace.js"></script>
+</body>
+</html>

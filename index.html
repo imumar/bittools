@@ -1,262 +1,80 @@
 <!doctype html>
-<html lang="en">
-
+<html lang="en" data-theme="light">
 <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8636015392000586"
-        crossorigin="anonymous"></script>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BitTools.cc — Free Online Tools</title>
-    <meta name="description"
-        content="BitTools.cc: Free online tools like JSON Formatter, Validators, and more. Fast, private, and easy to use." />
-    <link rel="canonical" href="https://bittools.cc/" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/bittoolsicon.png">
-
-    <link rel="icon" href="/assets/bittool.ico" type="image/x-icon">
-    <link rel="shortcut icon" href="/assets/bittool.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/bittoolsicon.png">
-
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="BitTools — Free Online Tools" />
-    <meta property="og:description"
-        content="BitTools.cc: Free online tools like JSON Formatter, Validators, and more. Fast, private, and easy to use." />
-    <meta property="og:url" content="https://bittools.cc/" />
-    <meta property="og:image" content="https://bittools.cc/assets/bittoolsicon.png">
-
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BitTools — Free Online Tools" />
-    <meta name="twitter:description"
-        content="BitTools.cc: Free online tools like JSON Formatter, Validators, and more. Fast, private, and easy to use." />
-    <meta name="twitter:image" content="https://bittools.cc/assets/bittoolsicon.png" />
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "BitTools",
-  "url": "https://bittools.cc",
-  "description": "BitTools offers a wide range of free online utilities including JSON Formatter, Regex Tester, JWT Decoder, Base64 Encoder/Decoder, and more. All tools are fast, private, and easy to use directly in your browser.",
-  "publisher": {
-    "@type": "Organization",
-    "name": "BitTools",
-    "url": "https://bittools.cc",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://bittools.cc/assets/bittoolsicon.png"
-    }
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://bittools.cc/?s={search_term_string}",
-    "query-input": "required name=search_term_string"
-  },
-  "mainEntity": [
-    {
-      "@type": "SoftwareApplication",
-      "name": "JSON Formatter",
-      "url": "https://bittools.cc/json-formatter",
-      "description": "Format, validate, and minify JSON files directly in your browser. Completely private and free."
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Regex Tester",
-      "url": "https://bittools.cc/regex-tester",
-      "description": "Test and validate your JavaScript regular expressions online. Instant results with detailed explanations."
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "JWT Decoder",
-      "url": "https://bittools.cc/jwt-decoder",
-      "description": "Decode JSON Web Tokens (JWT) safely in your browser. View headers and payloads without sending data to any server."
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Base64 Encoder/Decoder",
-      "url": "https://bittools.cc/base64",
-      "description": "Convert text or files to Base64 and back. All operations happen locally for complete privacy."
-    }
-    // Add more tools here in the same format
-  ]
-}
-</script>
-
-
-    <style>
-        :root {
-            --bg: #0b0c0f;
-            --panel: #12141a;
-            --text: #e8edf2;
-            --muted: #9aa7b4;
-            --accent: #e8edf2;
-            --border: #1e232d;
-            --shadow: 0 10px 25px rgba(0, 0, 0, .35);
-        }
-
-        [data-theme="light"] {
-            --bg: #f1f8ed;
-            --panel: #f9fafb;
-            --text: #111827;
-            --muted: #374151;
-            --accent: #0077ff;
-            --border: #d1d5db;
-        }
-
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            transition: background 0.25s, color 0.25s;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 24px;
-        }
-
-        /* Header */
-        header {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            margin-bottom: 40px;
-        }
-
-        header img {
-            width: 120px;
-            height: 120px;
-            border-radius: 24px;
-            background: #12141a;
-        }
-
-        header img:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 20px rgba(107, 220, 255, 0.4);
-        }
-
-        header .text h1 {
-            font-size: clamp(1.8rem, 2.2rem + 1vw, 2.8rem);
-            margin: 0;
-            color: var(--accent);
-        }
-
-        header .text p {
-            font-size: 1rem;
-            color: var(--muted);
-            margin-top: 8px;
-        }
-
-        /* Tools Grid */
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-
-        .card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s, box-shadow 0.2s;
-            text-decoration: none;
-            color: var(--text);
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow);
-        }
-
-        .card h3 {
-            margin-top: 0;
-            color: var(--accent);
-        }
-
-        .card p {
-            flex: 1;
-            color: var(--muted);
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        .ad-slot {
-            margin: 24px 0 0 0;
-            border-top: 1px solid var(--border);
-            background: linear-gradient(135deg, rgba(107, 220, 255, 0.04), rgba(125, 255, 160, 0.03));
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100px;
-            padding: 16px;
-        }
-
-        @media(max-width:768px) {
-            header {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BitTools.cc — Free Seller Fee Calculators, Profit Margins &amp; PDF Invoices (2026)</title>
+  <meta name="description" content="Compare real 2026 seller fees and net profit across Etsy, Shopify, Amazon FBA, eBay, TikTok Shop, Stripe &amp; PayPal — plus a free branded PDF invoice generator.">
+  <link rel="canonical" href="https://bittools.cc/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="BitTools.cc — Seller Fee, Profit Margin &amp; PDF Invoice Hub">
+  <meta property="og:description" content="Calculate exact 2026 marketplace fees, compare net profit side by side, and export clean PDF invoices free — no signup required.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "BitTools.cc",
+    "url": "https://bittools.cc/",
+    "description": "Free 2026 seller fee calculators, profit margin comparison tools, and PDF invoice generator for online sellers and freelancers."
+  }
+  </script>
 </head>
+<body>
+  <header id="bt-header"></header>
 
-<body data-theme="dark">
-    <div class="container">
-        <header>
-            <a href="/" title="BitTools Home">
-                <img src="/assets/bittoolsicon.png" alt="BitTools Logo">
-            </a>
-            <div class="text">
-                <h1>BitTools.cc</h1>
-                <p>Free online tools — starting with Developer Tools. More tools coming soon!</p>
-            </div>
-        </header>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Updated for 2026 US Fee Rates · No Signup · Multi-Currency</div>
+      <h1>See how much <span>profit you actually keep</span> before you sell or invoice.</h1>
+      <p class="lead">Compare Etsy, Shopify, Amazon FBA, eBay, and TikTok Shop fees side by side, reverse-calculate Stripe/PayPal charges, and export clean PDF invoices in seconds.</p>
+    </section>
 
-        <section class="tools-grid">
-            <a class="card" href="/dev">
-                <h3>Developer Tools</h3>
-                <p>Our Developer Tools provide a suite of utilities designed to make working with JSON and other data
-                    formats simple and efficient. Click to check them out.</p>
-            </a>
-            <a class="card" href="/text">
-                <h3>Text Tools</h3>
-                <p>Our Text Tools offer a collection of handy utilities to clean, format, and transform your text with
-                    ease.
-                    From case converters to extra space removers and more, these tools help you quickly prepare and
-                    refine text
-                    for documents, coding, or everyday use.</p>
-           </a>
-               <a class="card" href="/health">
-                <h3>Health Tools</h3>
-                <p>Calculate BMI, BMR, calories, body fat %, heart rate zones and more.</p>
-            </a>
-          <!-- <a class="card" href="/finance">
-                <h3>Finance Tools</h3>
-                <p>Loans, mortgage, EMI, compound interest, SIP and ROI calculators.</p>
-            </a> -->
-        </section>
-        <div id="all-tools-container"></div>
+    <section class="card" aria-label="Cross-platform profit comparator">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:1.15rem;letter-spacing:-0.015em;">Instant Cross-Platform Profit Comparator</h2>
+        <span style="font-size:0.82rem;color:var(--text-subtle);">Live 2026 fee formulas</span>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label for="hc-price">Item Sale Price</label><input type="number" id="hc-price" value="45" step="0.5" min="0"></div>
+        <div class="field"><label for="hc-ship-chg">Shipping Charged</label><input type="number" id="hc-ship-chg" value="6" step="0.5" min="0"></div>
+        <div class="field"><label for="hc-cogs">Product Cost (COGS)</label><input type="number" id="hc-cogs" value="14" step="0.5" min="0"></div>
+        <div class="field"><label for="hc-ship-cost">Actual Label Cost</label><input type="number" id="hc-ship-cost" value="5.5" step="0.25" min="0"></div>
+        <div class="field"><label for="hc-tax">Buyer Sales Tax (%)</label><input type="number" id="hc-tax" value="7" step="0.5" min="0"></div>
+      </div>
 
-    </div>
+      <div id="cmp-bars" class="cmp-bars"></div>
+      <div id="cmp-summary" style="margin-top:14px;padding:11px 14px;border-radius:8px;background:var(--accent-dim);border:1px solid var(--accent-border);font-size:0.9rem;font-weight:700;color:var(--accent-strong);"></div>
+    </section>
 
-    <!-- <div class="ad-slot" id="adSlot">💡 Ad Space Available</div> -->
-    <script src="/assets/include.js"></script>
-    <script src="/assets/footer.js"></script>
+    <div id="bt-partner" data-partner="shopify"></div>
+
+    <section style="margin-top:26px;">
+      <h2 style="margin:0 0 4px;font-size:1.3rem;letter-spacing:-0.02em;">All Seller &amp; Freelancer Calculators</h2>
+      <p style="margin:0;color:var(--text-muted);font-size:0.94rem;">100% browser-based, accurate 2026 rates, instant results.</p>
+      <div class="tool-grid" id="hub-grid"></div>
+    </section>
+  </main>
+
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/tools/marketplace.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("hub-grid").innerHTML = window.BT.TOOLS.map((t) => `
+        <a class="tool-card" href="${t.path}">
+          <span class="tool-tag tag-${t.cat}">${window.BT.esc(t.tag)}</span>
+          <h3>${window.BT.esc(t.name)}</h3>
+          <p>${window.BT.esc(t.desc)}</p>
+          <div class="tool-card-foot"><span>Open Tool</span><span>→</span></div>
+        </a>
+      `).join("");
+    });
+  </script>
 </body>
-
 </html>

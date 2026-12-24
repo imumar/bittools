@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etsy Fee &amp; Profit Calculator (2026) — Incl. Offsite Ads &amp; Tax | BitTools.cc</title>
+  <meta name="description" content="Accurate 2026 Etsy seller fee calculator: $0.20 listing, 6.5% transaction, 3%+$0.25 processing (incl. sales tax), and 12%/15% Offsite Ads with $100 cap + break-even solver.">
+  <link rel="canonical" href="https://bittools.cc/etsy-fee-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Etsy Fee & Profit Calculator",
+    "url": "https://bittools.cc/etsy-fee-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / Etsy Fee Calculator</div>
+    <div class="page-head">
+      <div>
+        <h1>Etsy Fee &amp; Profit Calculator (2026)</h1>
+        <p>Exact US seller fees including listing renewal, 6.5% transaction, 3% + $0.25 payment processing (calculated on sales tax too), and Offsite Ads cap.</p>
+      </div>
+      <a href="/compare/etsy-vs-shopify/" class="btn">Compare vs Shopify →</a>
+    </div>
+
+    <div class="calc-layout">
+      <section class="card">
+        <div class="field-grid">
+          <div class="field"><label for="e-price">Item Sale Price</label><input type="number" id="e-price" value="40" step="0.5" min="0"></div>
+          <div class="field"><label for="e-ship-chg">Shipping Charged</label><input type="number" id="e-ship-chg" value="5" step="0.5" min="0"></div>
+          <div class="field"><label for="e-gift">Gift Wrap Charged</label><input type="number" id="e-gift" value="0" step="0.5" min="0"></div>
+          <div class="field"><label for="e-cogs">Product Cost (COGS)</label><input type="number" id="e-cogs" value="12" step="0.5" min="0"></div>
+          <div class="field"><label for="e-ship-cost">Shipping Label Cost</label><input type="number" id="e-ship-cost" value="4.75" step="0.25" min="0"></div>
+          <div class="field"><label for="e-tax">Buyer Sales Tax (%)</label><input type="number" id="e-tax" value="7" step="0.5" min="0"></div>
+        </div>
+        <div class="field">
+          <label for="e-offsite">Offsite Ads Fee</label>
+          <select id="e-offsite">
+            <option value="0" selected>None (Organic Etsy order)</option>
+            <option value="15">15% (Shop under $10k/yr)</option>
+            <option value="12">12% (Shop $10k+/yr mandatory)</option>
+          </select>
+        </div>
+        <label class="check-row"><input type="checkbox" id="e-listing" checked> Include $0.20 listing / auto-renewal fee</label>
+      </section>
+
+      <section class="card">
+        <div id="etsy-hero" class="result-hero"></div>
+        <div id="etsy-bd" class="breakdown-list"></div>
+        <div id="etsy-kpis" class="kpi-row"></div>
+      </section>
+    </div>
+
+    <div id="bt-partner" data-partner="shopify"></div>
+
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>2026 Etsy Fee Formula Explained</h2>
+        <ul>
+          <li><strong>Listing fee:</strong> $0.20 per item listed or renewed after a sale.</li>
+          <li><strong>Transaction fee:</strong> 6.5% applied to item price + shipping + gift wrap (excludes US sales tax).</li>
+          <li><strong>Etsy Payments processing (US):</strong> 3% + $0.25 applied to the full total <em>including</em> buyer sales tax.</li>
+          <li><strong>Offsite Ads:</strong> 15% if under $10,000 trailing 12-month sales (optional), or 12% once over $10,000 (mandatory permanently), capped at $100 per order.</li>
+        </ul>
+        <div class="faq">
+          <details open><summary>Why is my Etsy payout lower than expected?</summary><p>Most sellers forget to apply the 3% processing fee on sales tax and shipping, or accidentally underestimate the 12%–15% Offsite Ads fee on repeat orders within 30 days of an ad click.</p></details>
+        </div>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/tools/marketplace.js"></script>
+</body>
+</html>
