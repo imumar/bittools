@@ -10,6 +10,10 @@
 - [eBay Seller Fee Calculator](https://bittools.cc/ebay-fee-calculator/): Updated 2027 Final Value Fee (13.6% incl. Electronics/Computers, $7,500 drop to 2.35%), Athletic Shoes ≥$150 order-fee exemption, Store discounts, international fees, and promoted ads.
 - [TikTok Shop Fee Calculator](https://bittools.cc/tiktok-shop-fee-calculator/): 4%–6% commission, creator affiliate cut, refund admin fee (20% cap $5/SKU), Shop Ads/GMV Max %, sample seeding cost, and 1,000-unit projections.
 - [Etsy vs. Shopify Comparison](https://bittools.cc/compare/etsy-vs-shopify/): Interactive break-even simulator with Offsite Ads order-share slider, shipping, billing cycle, and Shopify ad spend (CAC).
+- [Bulk CSV Fee & Margin Auditor](https://bittools.cc/bulk-fee-auditor/): Upload any store CSV to audit every SKU against 2027 marketplace fees, spot money-losing listings, and export an audited profit CSV (100% private in-browser).
+- [UK Etsy Fee Calculator (GBP £)](https://bittools.cc/uk/etsy-fee-calculator/): Pre-configured for UK Etsy sellers (4% + £0.20, 0.48% regulatory fee, 20% VAT).
+- [Canada Etsy Fee Calculator (CA$)](https://bittools.cc/canada/etsy-fee-calculator/): Pre-configured for Canadian Etsy sellers (3% + CA$0.25, 0.50% regulatory fee, GST/HST).
+- [India GST PDF Invoice Generator (INR ₹)](https://bittools.cc/india/gst-invoice-generator/): Free GST invoice generator with GSTIN, SAC/HSN, 18% GST preset, UPI notes, and clean PDF export.
 
 ## Payment Processing & Freelance Tools
 - [Stripe Fee & Reverse Calculator](https://bittools.cc/stripe-fee-calculator/): Regional US/UK/EU/CA/AU/IN rates, international & FX, Stripe Invoicing (+0.4%), ACH ($5 cap US), and reverse gross-up math.

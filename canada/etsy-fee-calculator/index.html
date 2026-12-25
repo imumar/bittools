@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-CA" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canada Etsy Fee Calculator (2027) — CAD, 0.50% Reg Fee &amp; GST/HST | BitTools.cc</title>
+  <meta name="description" content="Accurate 2027 Canadian Etsy seller fee calculator in CAD (CA$). Includes CA$0.28 listing equiv., 6.5% transaction, 3% + CA$0.25 processing, 0.50% Canada regulatory fee, GST/HST &amp; Offsite Ads.">
+  <link rel="canonical" href="https://bittools.cc/canada/etsy-fee-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="Canada Etsy Fee Calculator (2027) — CAD CA$ + 0.50% Regulatory Fee">
+  <meta property="og:description" content="Calculate Canadian Etsy profit after listing, 6.5% transaction, 3%+CA$0.25 processing, 0.50% regulatory fee, GST/HST, and Offsite Ads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/canada/etsy-fee-calculator/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Does Etsy charge a Regulatory Operating Fee in Canada?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Canadian Etsy sellers pay a 0.50% Regulatory Operating Fee on top of the 6.5% transaction fee and 3% + CA$0.25 Etsy Payments processing fee." } }
+    ]
+  }
+  </script>
+  <script>if(!new URLSearchParams(location.search).get("cur")){localStorage.setItem("bt_currency","CAD");}</script>
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / <a href="/etsy-fee-calculator/">Etsy</a> / Canada Fee Calculator (CA$)</div>
+    <div class="page-head">
+      <div>
+        <h1>Canada Etsy Fee &amp; Profit Calculator (2027 · CA$)</h1>
+        <p>Pre-configured for <strong>Canadian shops</strong>: <strong>3% + CA$0.25</strong> Etsy Payments, <strong>0.50% Canada Regulatory Operating Fee</strong>, 6.5% transaction, CA$0.28 listing equiv., and GST/HST.</p>
+      </div>
+      <div class="btn-group" id="etsy-share">
+        <a href="/compare/etsy-vs-shopify/" class="btn">Compare vs Shopify →</a>
+      </div>
+    </div>
+
+    <div class="region-pill" id="etsy-region-badge">Canada Etsy Payments: 3% + CA$0.25 + 0.50% regulatory</div>
+
+    <div class="calc-layout">
+      <section class="card">
+        <div class="field-grid">
+          <div class="field"><label for="e-price">Item Sale Price (CA$)</label><input type="number" id="e-price" value="55" step="0.5" min="0"></div>
+          <div class="field"><label for="e-ship-chg">Shipping Charged (CA$)</label><input type="number" id="e-ship-chg" value="12" step="0.5" min="0"></div>
+          <div class="field"><label for="e-gift">Gift Wrap Charged (CA$)</label><input type="number" id="e-gift" value="0" step="0.5" min="0"></div>
+          <div class="field"><label for="e-cogs">Product Cost / COGS (CA$)</label><input type="number" id="e-cogs" value="16" step="0.5" min="0"></div>
+          <div class="field"><label for="e-ship-cost">Canada Post / Label (CA$)</label><input type="number" id="e-ship-cost" value="11.5" step="0.25" min="0"></div>
+          <div class="field"><label for="e-tax">GST / HST Rate (%)</label><input type="number" id="e-tax" value="13" step="0.5" min="0"></div>
+        </div>
+        <div class="field">
+          <label for="e-offsite">Offsite Ads Fee</label>
+          <select id="e-offsite">
+            <option value="0" selected>None (Organic Etsy order)</option>
+            <option value="15">15% (Under US$10k/yr equiv.)</option>
+            <option value="12">12% (US$10k+/yr mandatory)</option>
+          </select>
+        </div>
+        <label class="check-row"><input type="checkbox" id="e-listing" checked> Include CA$0.28 listing / renewal fee (US$0.20 equiv.)</label>
+      </section>
+
+      <section class="card">
+        <div id="etsy-hero" class="result-hero"></div>
+        <div id="etsy-bd" class="breakdown-list"></div>
+        <div id="etsy-kpis" class="kpi-row"></div>
+      </section>
+    </div>
+
+    <div id="bt-partner" data-partner="shopify"></div>
+
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>Canadian Etsy Seller Fees Breakdown</h2>
+        <p>Canadian sellers pay the <strong>0.50% Regulatory Operating Fee</strong> in addition to listing renewals (US$0.20 converted to CA$), 6.5% transaction fee, and 3% + CA$0.25 Etsy Payments on the tax-inclusive total (e.g., 13% Ontario HST or 5% GST). Offsite Ads cap at US$100 (~CA$135).</p>
+        <p>Want to check every item in your shop at once? Run your catalog through the <a href="/bulk-fee-auditor/">Bulk CSV Fee Auditor</a>.</p>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/tools/marketplace.js"></script>
+</body>
+</html>

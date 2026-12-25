@@ -68,8 +68,8 @@ window.BITTOOLS_CONFIG = {
     payments: {
       name: "Pro Billing Pack",
       badge: "Get Paid Faster",
-      title: "Upgrade your PDF invoices with automated client contracts",
-      desc: "Grab 12 editable invoice, proposal, late-fee reminder, and scope-of-work templates + 50-SKU multi-platform profit tracker.",
+      title: "Upgrade your PDF invoices with editable client contracts",
+      desc: "Get 5 Print-to-PDF HTML templates (Invoice, 3-Tier Proposal, Retainer, SOW Contract, Change Order), 2 formula CSV sheets, offline SKU dashboard & 5 late-payment emails.",
       cta: "See What's Inside ($29)",
       url: "/toolkit/",
       isAffiliate: false,

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-IN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free India GST PDF Invoice Generator (INR ₹, GSTIN, No Signup) | BitTools.cc</title>
+  <meta name="description" content="Create clean, watermark-free Indian GST PDF invoices in INR (₹) with GSTIN, logo upload, 18% GST preset, discounts, saved local invoice history, and instant Print / Save PDF.">
+  <link rel="canonical" href="https://bittools.cc/india/gst-invoice-generator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="Free India GST Invoice Generator (INR ₹ · No Signup)">
+  <meta property="og:description" content="Create professional GST invoices with GSTIN, logo, discounts, saved local history &amp; clean PDF export.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/india/gst-invoice-generator/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free India GST PDF Invoice Generator",
+    "url": "https://bittools.cc/india/gst-invoice-generator/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+  }
+  </script>
+  <script>if(!new URLSearchParams(location.search).get("cur")){localStorage.setItem("bt_currency","INR");}</script>
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / <a href="/invoice-generator/">PDF Invoice</a> / India GST Invoice (₹)</div>
+    <div class="page-head">
+      <div>
+        <h1>Free India GST PDF Invoice Generator (INR ₹)</h1>
+        <p>Built for Indian freelancers, agencies, and D2C sellers. Add your <strong>GSTIN</strong>, business logo, <strong>GST rate (5% / 12% / 18% / 28%)</strong>, UPI payment details, and save watermark-free PDFs privately.</p>
+      </div>
+      <div class="btn-group no-print">
+        <button type="button" class="btn" id="inv-new">+ New #</button>
+        <button type="button" class="btn" id="inv-save-hist">Save to History</button>
+        <button type="button" class="btn" id="inv-reset">Reset</button>
+        <button type="button" class="btn btn-primary" id="inv-print">Download / Print PDF</button>
+      </div>
+    </div>
+
+    <div class="region-pill no-print" id="inv-cur-pill">Currency: INR (₹ · India) — switch anytime in top bar</div>
+
+    <div class="calc-layout">
+      <section class="card no-print">
+        <div class="field-grid">
+          <div class="field"><label for="inv-num">Invoice #</label><input type="text" id="inv-num"></div>
+          <div class="field"><label for="inv-po">PO / SAC / HSN Ref (optional)</label><input type="text" id="inv-po" placeholder="SAC 998314"></div>
+          <div class="field"><label for="inv-date">Issue Date</label><input type="date" id="inv-date"></div>
+          <div class="field"><label for="inv-due">Due Date</label><input type="date" id="inv-due"></div>
+        </div>
+        <div class="field-grid">
+          <div class="field"><label for="inv-from">From (Your Business &amp; State)</label><textarea id="inv-from" rows="3"></textarea></div>
+          <div class="field"><label for="inv-to">Bill To (Client &amp; State)</label><textarea id="inv-to" rows="3"></textarea></div>
+        </div>
+        <div class="field">
+          <label for="inv-taxid">GSTIN / PAN (optional)</label>
+          <input type="text" id="inv-taxid" placeholder="e.g. 27ABCDE1234F1Z5">
+        </div>
+        <div class="field">
+          <label for="inv-logo">Business Logo (PNG/JPG/WebP, max 400 KB, stays local)</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="file" id="inv-logo" accept="image/png,image/jpeg,image/webp,image/gif" style="padding:6px;">
+            <button type="button" class="btn btn-sm" id="inv-clear-logo">Clear</button>
+          </div>
+        </div>
+
+        <div style="margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:0.84rem;color:var(--text-muted);text-transform:uppercase;">Line Items</strong>
+          <button type="button" class="btn btn-sm" id="inv-add">+ Add Line</button>
+        </div>
+        <div id="inv-items-editor"></div>
+
+        <div class="field-grid" style="margin-top:12px;">
+          <div class="field">
+            <label for="inv-tax-label">Tax Label</label>
+            <select id="inv-tax-label">
+              <option value="GST" selected>GST (IGST / Total)</option>
+              <option value="Tax">Tax</option>
+              <option value="VAT">VAT</option>
+              <option value="Sales Tax">Sales Tax</option>
+              <option value="HST">HST</option>
+            </select>
+          </div>
+          <div class="field"><label for="inv-tax">GST Rate (%) — e.g. 18</label><input type="number" id="inv-tax" step="1" min="0" value="18"></div>
+          <div class="field">
+            <label for="inv-disc-type">Discount Type</label>
+            <select id="inv-disc-type">
+              <option value="flat">Flat Amount (₹)</option>
+              <option value="pct">Percentage (%)</option>
+            </select>
+          </div>
+          <div class="field"><label for="inv-disc">Discount Value</label><input type="number" id="inv-disc" step="1" min="0"></div>
+        </div>
+
+        <div class="field">
+          <label for="inv-fee-mode">Pass Payment Fee to Client (Optional Gross-Up)</label>
+          <select id="inv-fee-mode">
+            <option value="none">None — UPI / NEFT / I absorb fees</option>
+            <option value="stripe_card">Add Stripe Card fee (India 2%)</option>
+            <option value="stripe_ach">Add ACH / Bank transfer fee</option>
+            <option value="paypal">Add PayPal fee (international 4.4%)</option>
+          </select>
+        </div>
+
+        <div class="field"><label for="inv-notes">UPI ID / Bank NEFT / Payment Terms</label><textarea id="inv-notes" rows="3"></textarea></div>
+      </section>
+
+      <div>
+        <section class="invoice-sheet" id="inv-preview" aria-label="Live GST invoice PDF preview"></section>
+        <section class="card no-print" style="margin-top:18px;">
+          <h3 style="margin:0 0 4px;font-size:0.95rem;">Saved Local Invoice History</h3>
+          <p style="margin:0;font-size:0.82rem;color:var(--text-subtle);">Stored strictly in your browser (up to 30 invoices). Nothing is uploaded.</p>
+          <div id="inv-history" class="inv-history-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <div id="bt-partner" data-partner="accounting"></div>
+
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>Quick Guide: Indian GST Invoices for Freelancers &amp; Sellers</h2>
+        <ul>
+          <li><strong>Intra-state (same state):</strong> 18% GST splits evenly into 9% CGST + 9% SGST (mention the breakdown in Notes).</li>
+          <li><strong>Inter-state (different state):</strong> Charge 18% IGST directly.</li>
+          <li><strong>Export of services (US/UK/EU clients):</strong> Typically <strong>0% GST (zero-rated)</strong> when filed under a valid LUT (Letter of Undertaking). Set GST Rate to <code>0%</code> and note <em>"Supply meant for export under LUT without payment of IGST"</em>.</li>
+          <li><strong>Common SAC code:</strong> <code>998314</code> for IT/software design &amp; development consulting.</li>
+        </ul>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/tools/invoice.js"></script>
+</body>
+</html>

@@ -155,6 +155,42 @@
       tag: "Comparison",
       desc: "Honest break-even simulator with Offsite Ads order share slider, shipping, billing cycle, and Shopify ad spend (CAC).",
     },
+    {
+      slug: "bulk-fee-auditor",
+      path: "/bulk-fee-auditor/",
+      name: "Bulk CSV Fee & Margin Auditor",
+      short: "Bulk CSV Auditor",
+      cat: "market",
+      tag: "Bulk Tool",
+      desc: "Upload any store CSV to audit every SKU against 2027 fees, catch money-losing listings, and export an audited profit report.",
+    },
+    {
+      slug: "uk/etsy-fee-calculator",
+      path: "/uk/etsy-fee-calculator/",
+      name: "UK Etsy Fee Calculator (GBP £)",
+      short: "UK Etsy (£)",
+      cat: "market",
+      tag: "UK Region",
+      desc: "2027 UK Etsy fees: £0.16 listing, 6.5% transaction, 4% + £0.20 Etsy Payments, 0.48% regulatory fee, and UK VAT.",
+    },
+    {
+      slug: "canada/etsy-fee-calculator",
+      path: "/canada/etsy-fee-calculator/",
+      name: "Canada Etsy Fee Calculator (CA$)",
+      short: "Canada Etsy (CA$)",
+      cat: "market",
+      tag: "CA Region",
+      desc: "2027 Canada Etsy fees: CA$0.28 listing, 6.5% transaction, 3% + CA$0.25 processing, 0.50% regulatory fee, and GST/HST.",
+    },
+    {
+      slug: "india/gst-invoice-generator",
+      path: "/india/gst-invoice-generator/",
+      name: "India GST PDF Invoice Generator",
+      short: "India GST Invoice",
+      cat: "biz",
+      tag: "India INR",
+      desc: "Free GST invoice builder in INR (₹) with GSTIN, SAC/HSN, 18% GST preset, UPI notes, and zero-watermark PDF export.",
+    },
   ];
 
   const CFG = window.BITTOOLS_CONFIG || {};
@@ -456,10 +492,14 @@
           <div class="nav-dropdown">
             <button type="button" class="nav-link nav-drop-btn" aria-expanded="false">More ▾</button>
             <div class="nav-drop-menu">
+              <a href="/bulk-fee-auditor/"><strong>Bulk CSV Fee Auditor</strong></a>
               <a href="/ebay-fee-calculator/">eBay Fee Calculator</a>
               <a href="/paypal-fee-calculator/">PayPal Fee Calculator</a>
               <a href="/freelance-rate-calculator/">Freelance Rate Calculator</a>
               <a href="/compare/etsy-vs-shopify/">Etsy vs. Shopify Compare</a>
+              <a href="/uk/etsy-fee-calculator/">UK Etsy Fees (£)</a>
+              <a href="/canada/etsy-fee-calculator/">Canada Etsy Fees (CA$)</a>
+              <a href="/india/gst-invoice-generator/">India GST Invoice (₹)</a>
               <a href="/changelog/">2027 Fee Changelog</a>
             </div>
           </div>

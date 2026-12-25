@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulk CSV Fee &amp; Profit Margin Auditor (Etsy, Shopify, Amazon, eBay) | BitTools.cc</title>
+  <meta name="description" content="Upload any Etsy, Shopify, Amazon, eBay, or TikTok SKU CSV to instantly audit 2027 fees, spot money-losing products, compare savings vs. Shopify, and export an audited profit report. 100% private in-browser.">
+  <link rel="canonical" href="https://bittools.cc/bulk-fee-auditor/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="Bulk CSV Seller Fee &amp; Margin Auditor — BitTools.cc">
+  <meta property="og:description" content="Drop your store CSV to catch every money-losing SKU after 2027 marketplace fees. Zero server uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/bulk-fee-auditor/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bulk CSV Seller Fee & Margin Auditor",
+    "url": "https://bittools.cc/bulk-fee-auditor/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / Bulk CSV Fee Auditor</div>
+    <div class="page-head">
+      <div>
+        <h1>Bulk CSV Fee &amp; Margin Auditor</h1>
+        <p>Upload or paste your product CSV to audit every SKU against 2027 marketplace fees, spot hidden <strong>money-losing listings</strong> immediately, and export a clean profit report. <strong>100% local — nothing leaves your browser.</strong></p>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn" id="ba-sample">Load Sample CSV</button>
+        <button type="button" class="btn btn-primary" id="ba-export">Export Audited CSV</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="ba-plat">Marketplace Fee Schedule (2027)</label>
+          <select id="ba-plat">
+            <option value="etsy" selected>Etsy (No Offsite Ads · regional)</option>
+            <option value="etsy_ad">Etsy + 15% Offsite Ads</option>
+            <option value="shopify">Shopify Basic (2.9% + $0.30)</option>
+            <option value="amazon">Amazon FBA (15% referral + FBA)</option>
+            <option value="ebay">eBay (13.6% FVF + order fee)</option>
+            <option value="tiktok">TikTok Shop (6% + 15% affiliate)</option>
+          </select>
+        </div>
+        <div class="field"><label for="ba-tax">Buyer Sales Tax / VAT (%)</label><input type="number" id="ba-tax" value="7" step="0.5" min="0"></div>
+        <div class="field"><label for="ba-fba">Default FBA Fee (Amazon only)</label><input type="number" id="ba-fba" value="4.75" step="0.25" min="0"></div>
+        <div class="field"><label for="ba-file">Upload CSV File</label><input type="file" id="ba-file" accept=".csv,text/csv" style="padding:6px;"></div>
+      </div>
+
+      <div class="field">
+        <label for="ba-paste">Or Paste CSV Data Directly (stays in browser memory)</label>
+        <textarea id="ba-paste" rows="5" style="font-family:var(--font-mono);font-size:0.82rem;"></textarea>
+      </div>
+
+      <div class="field-grid" style="margin-top:8px;">
+        <div class="field"><label for="ba-col-name">Name / SKU Column</label><select id="ba-col-name"></select></div>
+        <div class="field"><label for="ba-col-price">Sale Price Column</label><select id="ba-col-price"></select></div>
+        <div class="field"><label for="ba-col-shipchg">Shipping Charged Column</label><select id="ba-col-shipchg"></select></div>
+        <div class="field"><label for="ba-col-cogs">COGS / Cost Column</label><select id="ba-col-cogs"></select></div>
+        <div class="field"><label for="ba-col-shipcost">Shipping Label Cost</label><select id="ba-col-shipcost"></select></div>
+        <div class="field"><label for="ba-col-qty">Quantity / Units Sold</label><select id="ba-col-qty"></select></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="kpi-row" id="ba-kpis" style="margin-top:0;"></div>
+      <div id="ba-summary" style="margin-top:14px;padding:12px 15px;border-radius:8px;border:1px solid var(--border);font-size:0.9rem;font-weight:700;"></div>
+      <div class="table-wrap" style="margin-top:16px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>SKU / Product</th>
+              <th>Qty</th>
+              <th>Rev / Unit</th>
+              <th>Fee / Unit</th>
+              <th>Cost / Unit</th>
+              <th>Net / Unit</th>
+              <th>Margin %</th>
+              <th>Total Net</th>
+              <th>Health</th>
+              <th>Best Channel</th>
+            </tr>
+          </thead>
+          <tbody id="ba-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="bt-partner" data-partner="shopify"></div>
+
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>Why Audit Your Full Catalog Instead of One SKU at a Time</h2>
+        <p>Most marketplace sellers have <strong>2–4 "loss leader" SKUs</strong> (especially low-ticket items under $15 with free shipping or triggered Offsite Ads) quietly burning profits earned by their bestsellers. Sorting worst margin first surfaces those leaks in seconds.</p>
+        <p><strong>Privacy guarantee:</strong> Your CSV is parsed strictly inside browser memory using native JavaScript — no SKU names, suppliers, or unit costs are ever sent to any server.</p>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/tools/bulk-auditor.js"></script>
+</body>
+</html>
