@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayPal Gebührenrechner Rückwärts &amp; Vorwärts (2027 Deutschland) | BitTools.cc</title>
+  <meta name="description" content="Kostenloser PayPal Gebührenrechner für Deutschland (2026/2027): Waren &amp; Dienstleistungen (2,49% + 0,35 €), Checkout (2,99% + 0,39 €), QR-Code (0,90%), Währungsumrechnung &amp; exakte Rückwärtsrechnung.">
+  <link rel="canonical" href="https://bittools.cc/de/paypal-gebuehrenrechner/">
+  <link rel="alternate" hreflang="de" href="https://bittools.cc/de/paypal-gebuehrenrechner/">
+  <link rel="alternate" hreflang="en" href="https://bittools.cc/paypal-fee-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="PayPal Gebührenrechner Rückwärts &amp; Vorwärts (Deutschland)">
+  <meta property="og:description" content="Exakte PayPal Händlergebühren in Euro (€) berechnen — inkl. Rückwärtsrechnung: Wie viel muss ich anfordern, damit genau X € ankommen?">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/de/paypal-gebuehrenrechner/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PayPal Gebührenrechner Rückwärts & Vorwärts (Deutschland)",
+    "url": "https://bittools.cc/de/paypal-gebuehrenrechner/",
+    "inLanguage": "de",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wie funktioniert die PayPal Gebühren Rückwärtsrechnung?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die exakte Formel lautet: Zu zahlender Betrag = (Wunschbetrag + Festgebühr) ÷ (1 − Prozentsatz). Beispiel für 100 € netto bei 2,49% + 0,35 €: (100 + 0,35) ÷ 0,9751 = 102,91 €."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welche PayPal Gebühren gelten für Händler in Deutschland?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Im Inland / EWR in Euro: 2,49% + 0,35 € für Waren & Dienstleistungen (Direktzahlung), 2,99% + 0,39 € für PayPal Checkout, 0,90% für QR-Code vor Ort und 4,99% + 0,09 € für Mikrozahlungen."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>if(!new URLSearchParams(location.search).get("cur")){localStorage.setItem("bt_currency","EUR");}</script>
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / <a href="/paypal-fee-calculator/">PayPal (EN)</a> / Deutschland Gebührenrechner</div>
+    <div class="page-head">
+      <div>
+        <h1>PayPal Gebührenrechner Rückwärts &amp; Vorwärts</h1>
+        <p>Aktuelle <strong>PayPal Deutschland Händlergebühren (EUR / EWR)</strong> sofort berechnen — inklusive exakter <strong>Rückwärtsrechnung</strong> („Wie viel muss der Käufer senden, damit genau X € ankommen?“). Kostenlos &amp; ohne Anmeldung.</p>
+      </div>
+      <div class="btn-group">
+        <a href="/paypal-fee-calculator/" class="btn btn-sm">English Version →</a>
+      </div>
+    </div>
+
+    <div class="region-pill">Deutschland / EWR Standard (EUR): 2,49 % + 0,35 € · Checkout: 2,99 % + 0,39 €</div>
+
+    <div class="calc-layout">
+      <section class="card">
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-de-mode="reverse">Rückwärts: Ich will X € erhalten</button>
+          <button type="button" class="tab-btn" data-de-mode="forward">Vorwärts: Käufer sendet X €</button>
+        </div>
+
+        <div class="field">
+          <label for="de-amt" id="de-amt-lbl">Gewünschter Nettobetrag (€)</label>
+          <input type="number" id="de-amt" value="100" step="1" min="0">
+        </div>
+
+        <div class="field">
+          <label for="de-type">Zahlungsart (Deutschland / EWR)</label>
+          <select id="de-type">
+            <option value="standard" selected>Waren &amp; Dienstleistungen (2,49 % + 0,35 €)</option>
+            <option value="checkout">PayPal Checkout / Online-Shop (2,99 % + 0,39 €)</option>
+            <option value="qr">QR-Code Zahlung vor Ort (0,90 %, keine Festgebühr)</option>
+            <option value="micro">Mikrozahlungen (4,99 % + 0,09 €)</option>
+          </select>
+        </div>
+
+        <label class="check-row"><input type="checkbox" id="de-fx"> Währungsumrechnung außerhalb Euro (+3,0 % Aufschlag)</label>
+      </section>
+
+      <section class="card">
+        <div id="de-hero" class="result-hero"></div>
+        <div id="de-bd" class="breakdown-list"></div>
+      </section>
+    </div>
+
+    <div id="bt-partner" data-partner="accounting"></div>
+
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>PayPal Gebühren Rückwärts berechnen (Exakte Formel)</h2>
+        <p>Viele schlagen auf <strong>100 €</strong> einfach 2,49 % + 0,35 € auf (<strong>102,84 €</strong>) — das reicht jedoch nicht, weil PayPal die Gebühr auch auf den Aufschlag erhebt. Die exakte Formel lautet:</p>
+        <p><code>Bruttobetrag = (Wunschbetrag + Festgebühr) ÷ (1 − Prozentsatz)</code></p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Zahlungsart (DE / EWR)</th><th>Gebühr</th><th>Bei 100 € netto anfordern</th></tr></thead>
+            <tbody>
+              <tr><td>Waren &amp; Dienstleistungen</td><td class="num">2,49 % + 0,35 €</td><td class="num">102,91 €</td></tr>
+              <tr><td>PayPal Checkout (Shop)</td><td class="num">2,99 % + 0,39 €</td><td class="num">103,48 €</td></tr>
+              <tr><td>QR-Code vor Ort</td><td class="num">0,90 % + 0,00 €</td><td class="num">100,91 €</td></tr>
+              <tr><td>Mikrozahlungen</td><td class="num">4,99 % + 0,09 €</td><td class="num">105,35 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="faq">
+          <details open><summary>Wann lohnt sich Stripe statt PayPal?</summary><p>Bei Kartenzahlungen im EU-Raum verlangt Stripe oft ca. <strong>1,5 % + 0,25 €</strong> statt 2,99 % + 0,39 €. Vergleiche deine Beträge direkt im <a href="/stripe-fee-calculator/">Stripe Gebührenrechner</a>.</p></details>
+          <details><summary>Kann ich Gebühren auf Käufer abwälzen?</summary><p>Hinweis: PayPal untersagt in vielen Ländern pauschale Gebührenaufschläge für die Nutzung von PayPal. Prüfe die aktuellen PayPal-AGB für deinen Shop und kalkuliere Gebühren besser direkt in deinen Endpreis ein.</p></details>
+        </div>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const eur = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+      let mode = "reverse";
+      const RATES = {
+        standard: { pct: 2.49, fixed: 0.35, name: "Waren & Dienstleistungen" },
+        checkout: { pct: 2.99, fixed: 0.39, name: "PayPal Checkout" },
+        qr:       { pct: 0.90, fixed: 0.00, name: "QR-Code vor Ort" },
+        micro:    { pct: 4.99, fixed: 0.09, name: "Mikrozahlungen" },
+      };
+
+      function calc() {
+        const amt = Math.max(0, parseFloat($("de-amt").value) || 0);
+        const r = RATES[$("de-type").value] || RATES.standard;
+        const fxAdd = $("de-fx").checked ? 3.0 : 0;
+        const totalPct = r.pct + fxAdd;
+
+        let gross, fee, net;
+        if (mode === "reverse") {
+          net = amt;
+          gross = (net + r.fixed) / (1 - totalPct / 100);
+          fee = gross - net;
+        } else {
+          gross = amt;
+          fee = gross * (totalPct / 100) + r.fixed;
+          net = gross - fee;
+        }
+
+        const stripeEU = gross * 0.015 + 0.25;
+        const diffStripe = fee - stripeEU;
+
+        $("de-hero").innerHTML = `
+          <div>
+            <div class="lbl">${mode === "reverse" ? "Käufer muss senden (Brutto)" : "Bei dir kommt an (Netto)"}</div>
+            <div class="big">${eur(mode === "reverse" ? gross : net)}</div>
+          </div>
+          <div class="meta">
+            <div>PayPal Gebühr: <strong>${eur(fee)}</strong></div>
+            <div>Satz: ${totalPct.toFixed(2).replace(".", ",")} % + ${eur(r.fixed)}</div>
+          </div>
+        `;
+        $("de-bd").innerHTML = `
+          <div class="bd-row"><span>Zahlungsbetrag (Brutto)</span><span class="val pos">${eur(gross)}</span></div>
+          <div class="bd-row"><span>PayPal Gebühr (${r.name}${fxAdd ? " + 3% FX" : ""})</span><span class="val neg">-${eur(fee)}</span></div>
+          <div class="bd-row total"><span>Netto-Auszahlung</span><span class="val pos">${eur(net)}</span></div>
+          <div class="bd-row"><span>Vergleich: Stripe EU-Karte (1,5 % + 0,25 €)</span><span class="val">-${eur(stripeEU)}</span></div>
+          <div class="bd-row total"><span>Ersparnis mit Stripe pro Zahlung</span><span class="val ${diffStripe >= 0 ? "pos" : "neg"}">${eur(diffStripe)}</span></div>
+        `;
+      }
+
+      document.querySelectorAll("[data-de-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mode = btn.getAttribute("data-de-mode");
+          document.querySelectorAll("[data-de-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+          $("de-amt-lbl").textContent = mode === "reverse" ? "Gewünschter Nettobetrag (€)" : "Gesendeter Betrag (€)";
+          calc();
+        });
+      });
+      ["de-amt", "de-type", "de-fx"].forEach((id) => {
+        $(id).addEventListener("input", calc);
+        $(id).addEventListener("change", calc);
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>
