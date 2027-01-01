@@ -10,7 +10,7 @@ window.BITTOOLS_CONFIG = {
   siteName: "BitTools.cc",
   contactEmail: "contact@bittools.cc",
   feeScheduleYear: "2027",
-  lastVerified: "December 2026",
+  lastVerified: "January 2027",
 
   // 1. Optional cookieless analytics (Cloudflare Web Analytics or Plausible)
   analytics: {
