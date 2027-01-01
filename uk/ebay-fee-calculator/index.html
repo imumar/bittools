@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK eBay Fee Calculator (2027) — Private £0 &amp; Business FVF + VAT | BitTools.cc</title>
+  <meta name="description" content="Accurate 2027 eBay UK seller fee calculator in GBP (£). Private sellers (£0 FVF), Business sellers (£0.30/£0.40 order fee, 0.35% regulatory fee, promoted ads &amp; 20% VAT).">
+  <link rel="canonical" href="https://bittools.cc/uk/ebay-fee-calculator/">
+  <link rel="alternate" hreflang="en-GB" href="https://bittools.cc/uk/ebay-fee-calculator/">
+  <link rel="alternate" hreflang="en" href="https://bittools.cc/ebay-fee-calculator/">
+  <link rel="alternate" hreflang="de" href="https://bittools.cc/de/ebay-gebuehrenrechner/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="UK eBay Fee Calculator (2027 · Private £0 &amp; Business)">
+  <meta property="og:description" content="Calculate eBay UK payouts for Private (£0 FVF) and Business accounts including the 0.35% regulatory fee, £0.30/£0.40 fixed fee, and 20% UK VAT.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/uk/ebay-fee-calculator/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "UK eBay Fee Calculator",
+    "url": "https://bittools.cc/uk/ebay-fee-calculator/",
+    "inLanguage": "en-GB",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <script>if(!new URLSearchParams(location.search).get("cur")){localStorage.setItem("bt_currency","GBP");}</script>
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / <a href="/ebay-fee-calculator/">eBay</a> / UK Fee Calculator (£)</div>
+    <div class="page-head">
+      <div>
+        <h1>UK eBay Fee &amp; Profit Calculator (2027 · GBP £)</h1>
+        <p>Switch between <strong>Private Seller (£0 FVF)</strong> and <strong>Business Seller</strong> (category FVF + £0.30/£0.40 + <strong>0.35% regulatory fee</strong> + 20% UK VAT).</p>
+      </div>
+      <div class="btn-group">
+        <a href="/uk/etsy-fee-calculator/" class="btn btn-sm">UK Etsy Calc →</a>
+        <a href="/uk/paypal-fee-calculator/" class="btn btn-sm">UK PayPal Calc →</a>
+      </div>
+    </div>
+
+    <div class="region-pill">eBay UK: Private £0 FVF · Business 0.35% reg fee + £0.30/£0.40 + 20% VAT</div>
+
+    <div class="calc-layout">
+      <section class="card">
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-ebuk-type="biz">Business Seller</button>
+          <button type="button" class="tab-btn" data-ebuk-type="priv">Private Seller (£0 FVF)</button>
+        </div>
+        <div class="field-grid">
+          <div class="field"><label for="ebuk-price">Item Sale Price (£)</label><input type="number" id="ebuk-price" value="45" step="0.5" min="0"></div>
+          <div class="field"><label for="ebuk-ship-chg">Postage Charged (£)</label><input type="number" id="ebuk-ship-chg" value="3.95" step="0.25" min="0"></div>
+          <div class="field"><label for="ebuk-cogs">Item Cost / COGS (£)</label><input type="number" id="ebuk-cogs" value="14" step="0.5" min="0"></div>
+          <div class="field"><label for="ebuk-ship-cost">Actual Label Cost (£)</label><input type="number" id="ebuk-ship-cost" value="3.5" step="0.25" min="0"></div>
+        </div>
+        <div id="ebuk-biz-opts">
+          <div class="field">
+            <label for="ebuk-cat">Business Category FVF (excl. VAT)</label>
+            <select id="ebuk-cat">
+              <option value="12.8" selected>Most Categories / General (12.8%)</option>
+              <option value="10.9">Electronics / Computers / Mobile (10.9%)</option>
+              <option value="14.9">Books / Music / Collectibles (14.9%)</option>
+              <option value="8">Select Reduced Categories (8%)</option>
+            </select>
+          </div>
+          <div class="field"><label for="ebuk-ad">Promoted Listings Ad Rate (%)</label><input type="number" id="ebuk-ad" value="0" step="0.5" min="0"></div>
+          <label class="check-row"><input type="checkbox" id="ebuk-vat" checked> Include 20% UK VAT on eBay seller fees</label>
+        </div>
+        <label class="check-row"><input type="checkbox" id="ebuk-intl"> International delivery surcharge (approx. +1.5%)</label>
+      </section>
+
+      <section class="card">
+        <div id="ebuk-hero" class="result-hero"></div>
+        <div id="ebuk-bd" class="breakdown-list"></div>
+      </section>
+    </div>
+
+    <div id="bt-partner" data-partner="shopify"></div>
+
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>eBay UK Private vs. Business Seller Fees (2027)</h2>
+        <ul>
+          <li><strong>Private Sellers:</strong> £0 Final Value Fee and £0 regulatory operating fee on UK sales (300 free listings/month; excludes Motors).</li>
+          <li><strong>Business Sellers:</strong> Category Final Value Fee + <strong>£0.30</strong> (orders ≤£10) or <strong>£0.40</strong> (orders &gt;£10) + <strong>0.35% Regulatory Operating Fee</strong> on item + postage, plus <strong>20% UK VAT</strong> on selling fees.</li>
+        </ul>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const gbp = (n) => (n < 0 ? "-£" : "£") + Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      let seller = "biz";
+
+      function calc() {
+        const price = Math.max(0, parseFloat($("ebuk-price").value) || 0);
+        const shipChg = Math.max(0, parseFloat($("ebuk-ship-chg").value) || 0);
+        const cogs = Math.max(0, parseFloat($("ebuk-cogs").value) || 0);
+        const shipCost = Math.max(0, parseFloat($("ebuk-ship-cost").value) || 0);
+        const gross = price + shipChg;
+        const intl = $("ebuk-intl").checked ? gross * 0.015 : 0;
+
+        let fvf = 0, fixed = 0, reg = 0, ad = 0, vat = 0;
+        if (seller === "biz") {
+          const pct = parseFloat($("ebuk-cat").value) || 12.8;
+          const adPct = Math.max(0, parseFloat($("ebuk-ad").value) || 0);
+          fvf = gross * (pct / 100);
+          fixed = gross <= 10 ? 0.30 : 0.40;
+          reg = gross * 0.0035;
+          ad = gross * (adPct / 100);
+          const sub = fvf + fixed + reg + ad + intl;
+          vat = $("ebuk-vat").checked ? sub * 0.20 : 0;
+        }
+        const totalFees = fvf + fixed + reg + ad + intl + vat;
+        const profit = gross - cogs - shipCost - totalFees;
+        const margin = gross > 0 ? (profit / gross) * 100 : 0;
+
+        $("ebuk-hero").className = profit < 0 ? "result-hero loss" : "result-hero";
+        $("ebuk-hero").innerHTML = `
+          <div>
+            <div class="lbl">Your Net Profit Per Sale</div>
+            <div class="big">${gbp(profit)}</div>
+          </div>
+          <div class="meta">
+            <div><strong>${margin.toFixed(1)}%</strong> net margin</div>
+            <div>Fees: <strong>${gbp(totalFees)}</strong></div>
+          </div>
+        `;
+        $("ebuk-bd").innerHTML = `
+          <div class="bd-row"><span>Total Order (Item + Postage)</span><span class="val pos">${gbp(gross)}</span></div>
+          ${seller === "biz" ? `
+            <div class="bd-row"><span>Final Value Fee (${$("ebuk-cat").value}%)</span><span class="val neg">-${gbp(fvf)}</span></div>
+            <div class="bd-row"><span>Fixed Per-Order Fee (${gross <= 10 ? "≤£10" : ">£10"})</span><span class="val neg">-${gbp(fixed)}</span></div>
+            <div class="bd-row"><span>UK Regulatory Operating Fee (0.35%)</span><span class="val neg">-${gbp(reg)}</span></div>
+            ${ad > 0 ? `<div class="bd-row"><span>Promoted Listings</span><span class="val neg">-${gbp(ad)}</span></div>` : ""}
+          ` : `<div class="bd-row"><span>Final Value Fee (Private UK Seller)</span><span class="val pos">£0.00</span></div>`}
+          ${intl > 0 ? `<div class="bd-row"><span>International Delivery Fee (est. 1.5%)</span><span class="val neg">-${gbp(intl)}</span></div>` : ""}
+          ${vat > 0 ? `<div class="bd-row"><span>UK VAT on eBay Fees (20%)</span><span class="val neg">-${gbp(vat)}</span></div>` : ""}
+          <div class="bd-row"><span>COGS + Label Cost</span><span class="val neg">-${gbp(cogs + shipCost)}</span></div>
+          <div class="bd-row total"><span>Net Profit</span><span class="val ${profit < 0 ? "neg" : "pos"}">${gbp(profit)}</span></div>
+        `;
+      }
+
+      document.querySelectorAll("[data-ebuk-type]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          seller = btn.getAttribute("data-ebuk-type");
+          document.querySelectorAll("[data-ebuk-type]").forEach((b) => b.classList.toggle("active", b === btn));
+          $("ebuk-biz-opts").style.display = seller === "biz" ? "block" : "none";
+          calc();
+        });
+      });
+      ["ebuk-price", "ebuk-ship-chg", "ebuk-cogs", "ebuk-ship-cost", "ebuk-cat", "ebuk-ad", "ebuk-vat", "ebuk-intl"].forEach((id) => {
+        $(id).addEventListener("input", calc);
+        $(id).addEventListener("change", calc);
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>

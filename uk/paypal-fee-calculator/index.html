@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK PayPal Fee Calculator (2027) — GBP £ Forward, Reverse &amp; FX | BitTools.cc</title>
+  <meta name="description" content="Accurate 2027 UK PayPal seller fee calculator in GBP (£). Covers PayPal Checkout (2.9% + £0.30), standard UK cards (1.2% + £0.30), +1.99% international, +3.5% FX spread &amp; Stripe UK comparison.">
+  <link rel="canonical" href="https://bittools.cc/uk/paypal-fee-calculator/">
+  <link rel="alternate" hreflang="en-GB" href="https://bittools.cc/uk/paypal-fee-calculator/">
+  <link rel="alternate" hreflang="en" href="https://bittools.cc/paypal-fee-calculator/">
+  <link rel="alternate" hreflang="de" href="https://bittools.cc/de/paypal-gebuehrenrechner/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="UK PayPal Fee Calculator (2027 · GBP £)">
+  <meta property="og:description" content="Calculate UK PayPal fees in GBP, reverse-calculate what to request, and check hidden 3.5% FX conversion costs vs. Stripe UK.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/uk/paypal-fee-calculator/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "UK PayPal Fee Calculator",
+    "url": "https://bittools.cc/uk/paypal-fee-calculator/",
+    "inLanguage": "en-GB",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <script>if(!new URLSearchParams(location.search).get("cur")){localStorage.setItem("bt_currency","GBP");}</script>
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / <a href="/paypal-fee-calculator/">PayPal</a> / UK Calculator (£)</div>
+    <div class="page-head">
+      <div>
+        <h1>UK PayPal Fee &amp; Reverse Calculator (2027 · GBP £)</h1>
+        <p>Pre-configured for <strong>UK merchant rates</strong>: <strong>2.9% + £0.30</strong> PayPal Checkout, <strong>1.2% + £0.30</strong> standard UK cards, cross-border &amp; 3.5% FX spread vs. Stripe UK.</p>
+      </div>
+      <div class="btn-group" id="pp-share">
+        <a href="/uk/etsy-fee-calculator/" class="btn btn-sm">UK Etsy Calc →</a>
+      </div>
+    </div>
+
+    <div class="region-pill" id="pp-region-badge">UK PayPal standard: 2.9% + £0.30 · Stripe UK: 1.5% + £0.20</div>
+
+    <div class="calc-layout">
+      <section class="card">
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-pp-mode="forward">Sent £X → Net</button>
+          <button type="button" class="tab-btn" data-pp-mode="reverse">Keep £X → Request</button>
+        </div>
+        <div class="field">
+          <label for="pp-amt" id="pp-amt-lbl">Payment Amount (£)</label>
+          <input type="number" id="pp-amt" value="200" step="1" min="0">
+        </div>
+        <div class="field">
+          <label for="pp-type">PayPal UK Transaction Type</label>
+          <select id="pp-type">
+            <option value="checkout" selected>PayPal Checkout / Guest (2.9% + £0.30)</option>
+            <option value="card">Standard UK Card Processing (1.2% + £0.30)</option>
+            <option value="qr">In-Person QR Code (2.29% + £0.09)</option>
+            <option value="paylater">PayPal Pay in 3 (4.99% + £0.30)</option>
+          </select>
+        </div>
+        <label class="check-row"><input type="checkbox" id="pp-intl"> Cross-border international fee (+1.99%)</label>
+        <label class="check-row"><input type="checkbox" id="pp-fx"> Include currency conversion FX spread (+3.5% avg)</label>
+      </section>
+      <section class="card">
+        <div id="pp-hero" class="result-hero"></div>
+        <div id="pp-bd" class="breakdown-list"></div>
+        <div id="pp-tip" class="callout-tip" style="display:none;"></div>
+      </section>
+    </div>
+
+    <div id="bt-partner" data-partner="accounting"></div>
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>UK PayPal vs. Stripe: Domestic &amp; International Invoices</h2>
+        <p>For UK domestic payments, <strong>PayPal Checkout (2.9% + £0.30)</strong> costs nearly double <strong>Stripe UK (1.5% + £0.20)</strong> on standard UK consumer cards. On a £1,000 invoice, that's <strong>£29.30</strong> vs <strong>£15.20</strong> — saving <strong>£14.10 per invoice</strong>.</p>
+        <p>When invoicing US or EU clients in USD/EUR, remember PayPal adds both a cross-border surcharge (+1.99%) and typically a <strong>3%–4% FX conversion spread</strong> unless you receive in a multi-currency account.</p>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/tools/payments.js"></script>
+</body>
+</html>

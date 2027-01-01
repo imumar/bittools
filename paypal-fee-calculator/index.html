@@ -7,6 +7,7 @@
   <meta name="description" content="Calculate 2027 PayPal merchant fees (US, UK, EU, CA, AU, IN), cross-border surcharge, hidden 3.5% currency conversion spread, reverse fee math, and live Stripe comparison.">
   <link rel="canonical" href="https://bittools.cc/paypal-fee-calculator/">
   <link rel="alternate" hreflang="en" href="https://bittools.cc/paypal-fee-calculator/">
+  <link rel="alternate" hreflang="en-GB" href="https://bittools.cc/uk/paypal-fee-calculator/">
   <link rel="alternate" hreflang="de" href="https://bittools.cc/de/paypal-gebuehrenrechner/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <meta property="og:title" content="PayPal Fee &amp; Reverse Calculator (2027 + FX Spread)">
@@ -37,7 +38,10 @@
         <h1>PayPal Fee &amp; Reverse Calculator (2027)</h1>
         <p>Calculate exact PayPal merchant deductions, the often-missed <strong>3%–4% currency conversion spread</strong>, reverse gross-up math, and direct savings vs. Stripe.</p>
       </div>
-      <div class="btn-group" id="pp-share"></div>
+      <div class="btn-group" id="pp-share">
+        <a href="/uk/paypal-fee-calculator/" class="btn btn-sm">UK (£)</a>
+        <a href="/de/paypal-gebuehrenrechner/" class="btn btn-sm">Deutsch (€)</a>
+      </div>
     </div>
 
     <div class="region-pill" id="pp-region-badge">US PayPal standard: 3.49% + $0.49</div>
@@ -74,6 +78,8 @@
     <div id="bt-partner" data-partner="accounting"></div>
     <section class="seo-grid">
       <article class="seo-article">
+        <h2>PayPal Currency Conversion Fee Calculator (FX Spread)</h2>
+        <p>Searching for a <strong>PayPal currency calculator</strong>? When converting USD, EUR, GBP, CAD, or AUD, PayPal doesn't just use the mid-market exchange rate — it typically applies a <strong>3.0%–4.0% currency conversion spread</strong> <em>on top of</em> the cross-border surcharge. Check <strong>both</strong> boxes above to see the real net payout before accepting an international invoice.</p>
         <h2>PayPal vs. Stripe: How Much Difference Over a Year?</h2>
         <p>On domestic online invoices in the US, PayPal Checkout (3.49% + $0.49) costs <strong>0.59% + $0.19 more per transaction</strong> than Stripe (2.9% + $0.30). For a freelancer billing $60,000/yr across 40 invoices, Stripe saves roughly <strong>$360+/year</strong> — and Stripe ACH caps at just $5 per invoice.</p>
         <p><strong>Hidden cross-border trap:</strong> Many sellers budget only PayPal's +1.5% international fee and forget the <strong>3.0%–4.0% currency conversion spread</strong>, pushing total fees on international invoices to <strong>8%+</strong>. <em>(Note: PayPal's Pay with Crypto promo rate of 0.99% runs through July 31, 2027, rising to 1.5% on August 1, 2027.)</em></p>

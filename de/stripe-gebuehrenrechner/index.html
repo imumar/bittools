@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stripe Gebührenrechner Deutschland (2027) — EWR, SEPA &amp; Rückwärts | BitTools.cc</title>
+  <meta name="description" content="Kostenloser Stripe Gebührenrechner für Deutschland &amp; EWR (2027): 1,5 % + 0,25 € Standardkarten, UK 2,5 %, SEPA-Lastschrift (0,35 € flat), +2 % FX &amp; exakte Rückwärtsrechnung.">
+  <link rel="canonical" href="https://bittools.cc/de/stripe-gebuehrenrechner/">
+  <link rel="alternate" hreflang="de" href="https://bittools.cc/de/stripe-gebuehrenrechner/">
+  <link rel="alternate" hreflang="en" href="https://bittools.cc/stripe-fee-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="Stripe Gebührenrechner Deutschland (2027) — EWR, SEPA &amp; Rückwärts">
+  <meta property="og:description" content="Berechne Stripe Gebühren in Euro (1,5 % + 0,25 € EWR, 0,35 € SEPA) inkl. Rückwärtsrechnung und direktem PayPal-Vergleich.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bittools.cc/de/stripe-gebuehrenrechner/">
+  <meta property="og:image" content="https://bittools.cc/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Stripe Gebührenrechner Deutschland",
+    "url": "https://bittools.cc/de/stripe-gebuehrenrechner/",
+    "inLanguage": "de",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+  <script>if(!new URLSearchParams(location.search).get("cur")){localStorage.setItem("bt_currency","EUR");}</script>
+</head>
+<body>
+  <header id="bt-header"></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">BitTools</a> / <a href="/stripe-fee-calculator/">Stripe (EN)</a> / Deutschland Gebührenrechner</div>
+    <div class="page-head">
+      <div>
+        <h1>Stripe Gebührenrechner Deutschland (2027)</h1>
+        <p>Echte <strong>Stripe DE / EWR Tarife in Euro</strong>: <strong>1,5 % + 0,25 €</strong> für EWR-Karten, <strong>0,35 € flat</strong> für SEPA-Lastschrift, Währungsumrechnung &amp; Rückwärtsrechnung im Vergleich zu PayPal.</p>
+      </div>
+      <div class="btn-group">
+        <a href="/de/paypal-gebuehrenrechner/" class="btn btn-sm">PayPal DE →</a>
+        <a href="/stripe-fee-calculator/" class="btn btn-sm">English Version →</a>
+      </div>
+    </div>
+
+    <div class="region-pill">Stripe DE: EWR-Karte 1,5 % + 0,25 € · SEPA 0,35 € flat · FX +2,0 %</div>
+
+    <div class="calc-layout">
+      <section class="card">
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-std-mode="forward">Vorwärts: Kunde zahlt X €</button>
+          <button type="button" class="tab-btn" data-std-mode="reverse">Rückwärts: Ich will X € netto</button>
+        </div>
+        <div class="field">
+          <label for="std-amt" id="std-amt-lbl">Rechnungsbetrag (€)</label>
+          <input type="number" id="std-amt" value="250" step="1" min="0">
+        </div>
+        <div class="field">
+          <label for="std-method">Zahlungsart (Stripe DE)</label>
+          <select id="std-method">
+            <option value="eea" selected>EWR-Standardkarte (1,5 % + 0,25 €)</option>
+            <option value="uk">UK-Karte (2,5 % + 0,25 €)</option>
+            <option value="intl">Internationale Karte außerhalb EWR/UK (3,25 % + 0,25 €)</option>
+            <option value="sepa">SEPA-Lastschrift (0,35 € Festbetrag)</option>
+          </select>
+        </div>
+        <label class="check-row"><input type="checkbox" id="std-fx"> Währungsumrechnung erforderlich (+2,0 %)</label>
+      </section>
+
+      <section class="card">
+        <div id="std-hero" class="result-hero"></div>
+        <div id="std-bd" class="breakdown-list"></div>
+      </section>
+    </div>
+
+    <div id="bt-partner" data-partner="accounting"></div>
+
+    <section class="seo-grid">
+      <article class="seo-article">
+        <h2>Warum SEPA-Lastschrift bei hohen Rechnungen unschlagbar ist</h2>
+        <p>Bei einer <strong>1.000 € Rechnung</strong> kostet Stripe EWR-Karte <strong>15,25 €</strong> und PayPal Checkout <strong>30,29 €</strong> — eine <strong>SEPA-Lastschrift über Stripe kostet nur 0,35 €</strong> (über 97 % weniger Gebühr).</p>
+        <p>Für wiederkehrende Kunden oder größere B2B-Beträge in Deutschland lohnt sich SEPA fast immer gegenüber Karte oder PayPal.</p>
+      </article>
+      <aside id="bt-related"></aside>
+    </section>
+  </main>
+  <footer id="bt-footer"></footer>
+  <script src="/js/config.js"></script>
+  <script src="/js/core.js"></script>
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const eur = (n) => (n < 0 ? "-" : "") + Math.abs(n).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+      let mode = "forward";
+      const RATES = {
+        eea:  { pct: 1.50, fixed: 0.25, name: "EWR-Karte" },
+        uk:   { pct: 2.50, fixed: 0.25, name: "UK-Karte" },
+        intl: { pct: 3.25, fixed: 0.25, name: "Internationale Karte" },
+        sepa: { pct: 0.00, fixed: 0.35, name: "SEPA-Lastschrift" },
+      };
+
+      function calc() {
+        const amt = Math.max(0, parseFloat($("std-amt").value) || 0);
+        const m = $("std-method").value;
+        const r = RATES[m] || RATES.eea;
+        const fxAdd = m !== "sepa" && $("std-fx").checked ? 2.0 : 0;
+        const totalPct = r.pct + fxAdd;
+
+        let gross, fee, net;
+        if (mode === "forward") {
+          gross = amt;
+          fee = gross * (totalPct / 100) + r.fixed;
+          net = gross - fee;
+        } else {
+          net = amt;
+          gross = (net + r.fixed) / (1 - totalPct / 100);
+          fee = gross - net;
+        }
+
+        const ppFee = gross * 0.0249 + 0.35;
+        const savings = ppFee - fee;
+
+        $("std-hero").innerHTML = `
+          <div>
+            <div class="lbl">${mode === "forward" ? "Netto-Auszahlung" : "Brutto berechnen"}</div>
+            <div class="big">${eur(mode === "forward" ? net : gross)}</div>
+          </div>
+          <div class="meta">
+            <div>Stripe Gebühr: <strong>${eur(fee)}</strong></div>
+            <div>${totalPct.toFixed(2).replace(".", ",")} % + ${eur(r.fixed)}</div>
+          </div>
+        `;
+        $("std-bd").innerHTML = `
+          <div class="bd-row"><span>Rechnungsbetrag (Brutto)</span><span class="val pos">${eur(gross)}</span></div>
+          <div class="bd-row"><span>Stripe Gebühr (${r.name}${fxAdd ? " + 2% FX" : ""})</span><span class="val neg">-${eur(fee)}</span></div>
+          <div class="bd-row total"><span>Du erhältst (Netto)</span><span class="val pos">${eur(net)}</span></div>
+          <div class="bd-row"><span>Vergleich: PayPal DE (2,49 % + 0,35 €)</span><span class="val">-${eur(ppFee)}</span></div>
+          <div class="bd-row total"><span>Ersparnis vs. PayPal</span><span class="val ${savings >= 0 ? "pos" : "neg"}">${eur(savings)}</span></div>
+        `;
+      }
+
+      document.querySelectorAll("[data-std-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mode = btn.getAttribute("data-std-mode");
+          document.querySelectorAll("[data-std-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+          $("std-amt-lbl").textContent = mode === "forward" ? "Rechnungsbetrag (€)" : "Gewünschter Nettobetrag (€)";
+          calc();
+        });
+      });
+      ["std-amt", "std-method", "std-fx"].forEach((id) => {
+        $(id).addEventListener("input", calc);
+        $(id).addEventListener("change", calc);
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>

@@ -8,6 +8,8 @@
 - [Shopify Fee & Margin Calculator](https://bittools.cc/shopify-fee-calculator/): Basic, Grow, and Advanced plans (annual & monthly billing), international fees, 3rd-party surcharges, 2027 Shopify Tax ($100k lifetime threshold), and break-even vs. Etsy.
 - [Amazon FBA Profit Calculator](https://bittools.cc/amazon-fba-calculator/): Referral fees (8%–20%, $0.30 min), size-tier FBA presets, Jan 15, 2027 +$0.19 avg adjustment, ongoing 3.5% fuel & logistics surcharge, storage buffer, PPC ACOS %, and ROI %.
 - [eBay Seller Fee Calculator](https://bittools.cc/ebay-fee-calculator/): Updated 2027 Final Value Fee (13.6% incl. Electronics/Computers, $7,500 drop to 2.35%), Athletic Shoes ≥$150 order-fee exemption, Store discounts, international fees, and promoted ads.
+- [eBay Gebührenrechner Deutschland (DE)](https://bittools.cc/de/ebay-gebuehrenrechner/): German eBay.de fee calculator covering Private sellers (0%), Business fixed fees (€0.35/€0.45), Re-Commerce (5%), and 19% VAT.
+- [UK eBay Fee Calculator (GBP £)](https://bittools.cc/uk/ebay-fee-calculator/): UK eBay calculator covering Private sellers (£0 FVF) and Business accounts (0.35% regulatory fee, £0.30/£0.40, 20% VAT).
 - [TikTok Shop Fee Calculator](https://bittools.cc/tiktok-shop-fee-calculator/): 4%–6% commission, creator affiliate cut, refund admin fee (20% cap $5/SKU), Shop Ads/GMV Max %, sample seeding cost, and 1,000-unit projections.
 - [Etsy vs. Shopify Comparison](https://bittools.cc/compare/etsy-vs-shopify/): Interactive break-even simulator with Offsite Ads order-share slider, shipping, billing cycle, and Shopify ad spend (CAC).
 - [Bulk CSV Fee & Margin Auditor](https://bittools.cc/bulk-fee-auditor/): Upload any store CSV to audit every SKU against 2027 marketplace fees, spot money-losing listings, and export an audited profit CSV (100% private in-browser).
@@ -17,7 +19,9 @@
 
 ## Payment Processing & Freelance Tools
 - [Stripe Fee & Reverse Calculator](https://bittools.cc/stripe-fee-calculator/): Regional US/UK/EU/CA/AU/IN rates, international & FX, Stripe Invoicing (+0.4%), ACH ($5 cap US), and reverse gross-up math.
+- [Stripe Gebührenrechner Deutschland (DE)](https://bittools.cc/de/stripe-gebuehrenrechner/): German Stripe calculator with EEA cards (1.5% + €0.25), UK/intl cards, SEPA Direct Debit (€0.35 flat), +2% FX, and PayPal DE comparison.
 - [PayPal Fee & Reverse Calculator](https://bittools.cc/paypal-fee-calculator/): Regional Checkout/Venmo, standard card, QR, cross-border surcharge, hidden 3.5% currency conversion FX spread toggle, and live Stripe comparison.
+- [UK PayPal Fee Calculator (GBP £)](https://bittools.cc/uk/paypal-fee-calculator/): UK PayPal calculator (2.9% + £0.30 Checkout, 1.2% + £0.30 cards, +1.99% intl, +3.5% FX spread) vs. Stripe UK.
 - [PayPal Gebührenrechner Rückwärts (DE)](https://bittools.cc/de/paypal-gebuehrenrechner/): German-language PayPal reverse & forward fee calculator with exact Germany/EEA EUR rates (2.49% + €0.35, Checkout 2.99% + €0.39, QR 0.90%).
 - [Free Branded PDF Invoice Generator](https://bittools.cc/invoice-generator/): Client-side invoice maker with logo upload, Tax/VAT/GST labels, % or flat discounts, Tax ID/PO#, saved local history, auto-increment numbering (`INV-2027-001`), and 1-click Stripe/ACH/PayPal fee gross-up.
 - [Freelance Rate & Retainer Calculator](https://bittools.cc/freelance-rate-calculator/): Calculate minimum hourly, day, and monthly retainer rates after taxes, overhead, and payment fees.
